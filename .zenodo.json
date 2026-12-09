@@ -1,0 +1,30 @@
+{
+  "title": "Density localisation and linear colouring bounds for graphs with excluded clique minors",
+  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "graph minors",
+    "Hadwiger number",
+    "chromatic number",
+    "list colouring",
+    "paintability",
+    "density localisation",
+    "linked graphs"
+  ],
+  "description": "For a finite simple graph of Hadwiger number h, the chromatic number is at most 67.584h, the list chromatic number is at most 87.993h, and the paint number is at most 130.724h. The proof retains 99.65 percent of the density of a graph excluding a clique minor of order P on at most 10^100 P (log P)^3 vertices when its density is at least P and log P is at least 735. Two dominating sets and a matching certify connectivity after random deletions in small graphs. Colour reservations treat a prescribed separator and a family of routing paths together. Projective planes distribute clique adjacencies across disjoint connected pieces. An elementary finite-range argument forces a clique minor of order H at density 24.99H for 65536 <= H <= exp(760.001)."
+}
