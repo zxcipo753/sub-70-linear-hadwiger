@@ -1,6 +1,9 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint using the preferred citation below."
-title: "Density localisation and linear colouring bounds for graphs with excluded clique minors"
+message: >-
+  Please cite the preprint using the preferred citation below. Its concept DOI
+  identifies all versions. To reproduce the numerical results, run
+  python3 -W error verify_bounds.py from the source directory.
+title: "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -9,9 +12,19 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-10"
 license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25021926"
+    description: "Concept DOI for all versions of this preprint"
+abstract: >-
+  The chromatic number, list chromatic number and paint number of a nonempty
+  graph of Hadwiger number h are strictly below 53.695h, 72.780h and 95.098h.
+  Under K_P-minor exclusion, order at most P^(7/5), and log P at least 735,
+  the respective bounds are 9.95P, 9.96P and 23.55P. The finite density
+  bridge gives paint number below 47.39h through h = exp(760).
 keywords:
   - graph minors
   - Hadwiger number
@@ -21,7 +34,7 @@ keywords:
   - linked graphs
 preferred-citation:
   type: unpublished
-  title: "Density localisation and linear colouring bounds for graphs with excluded clique minors"
+  title: "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -33,4 +46,17 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-10"
-  version: "1.0.0"
+  version: "2.0.0"
+  doi: "10.5281/zenodo.25021926"
+references:
+  - type: unpublished
+    title: "Density localisation and linear colouring bounds for graphs with excluded clique minors"
+    authors:
+      - family-names: Peng
+        given-names: Qian
+      - family-names: Wu
+        given-names: Peiwei
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25021927"
+    year: 2026
+    notes: "Prior release (v1.0.0)."

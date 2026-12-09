@@ -1,6 +1,6 @@
 {
-  "title": "Density localisation and linear colouring bounds for graphs with excluded clique minors",
-  "version": "1.0.0",
+  "title": "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors",
+  "version": "2.0.0",
   "publication_date": "2026-12-10",
   "creators": [
     {
@@ -26,5 +26,5 @@
     "density localisation",
     "linked graphs"
   ],
-  "description": "For a finite simple graph of Hadwiger number h, the chromatic number is at most 67.584h, the list chromatic number is at most 87.993h, and the paint number is at most 130.724h. The proof retains 99.65 percent of the density of a graph excluding a clique minor of order P on at most 10^100 P (log P)^3 vertices when its density is at least P and log P is at least 735. Two dominating sets and a matching certify connectivity after random deletions in small graphs. Colour reservations treat a prescribed separator and a family of routing paths together. Projective planes distribute clique adjacencies across disjoint connected pieces. An elementary finite-range argument forces a clique minor of order H at density 24.99H for 65536 <= H <= exp(760.001)."
+  "description": "For a nonempty finite simple graph of Hadwiger number h, the chromatic number, list chromatic number and paint number are strictly below 53.695h, 72.780h and 95.098h, respectively. For graphs excluding a clique minor of order P with at most P^(7/5) vertices and log P at least 735, cumulative sequential thinning gives strict bounds of 9.95P, 9.96P and 23.55P. Relative density localisation and fractional sampling provide routing districts at intake 13.1P + 2. Vertex-minimal linked junctions, transfer of boundary prescriptions through overlaps, and a shared ordinary palette for separator stars and the routed footprint bound the cost of assembling a clique minor. A telescoping common-neighbour estimate gives strict paint bounds of 38.79h, 41.39h, 44.99h and 47.39h through h = exp(400), exp(500), exp(650) and exp(760), respectively."
 }
