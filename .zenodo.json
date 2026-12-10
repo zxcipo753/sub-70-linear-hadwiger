@@ -1,6 +1,6 @@
 {
-  "title": "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors",
-  "version": "3.0.1",
+  "title": "Explicit linear bounds for colouring, list colouring and painting in terms of the Hadwiger number",
+  "version": "3.1.0",
   "publication_date": "2026-12-10",
   "creators": [
     {
@@ -26,5 +26,5 @@
     "density localisation",
     "linked graphs"
   ],
-  "description": "For a nonempty finite simple graph of Hadwiger number h, the chromatic number, list chromatic number and paint number are strictly below 44.210h, 48.618h and 73.952h, respectively. The ordinary bound improves to 43.911h when h + 1 > exp(755). Under exclusion of a clique minor of order P, at most P^(7/5) vertices and log P at least 735, the respective bounds are 9.032603P, 9.032694P and 22.713533P. Joining bounded groups of terminals directly in a dense graph reduces the cost of assembling a clique minor. A separate induction and a finite density bound through h = exp(620) give the uniform ordinary coefficient."
+  "description": "<p>In a nonempty finite simple graph with Hadwiger number <i>h</i>, the chromatic number is less than 44.210<i>h</i>, the list chromatic number is less than 48.618<i>h</i>, and the paint number is less than 73.952<i>h</i>. On graphs of bounded order the proof follows vertices missed by successive fractional colourings. Independent copies of this record supply disjoint pieces of a larger clique minor if the remaining vertices are too hard to colour. For graphs of arbitrary order, each terminal used to connect a branch set is charged to a surviving mark of that label. The same construction handles online offers.</p><p>The proof counts ports separately for each label in a nonuniform design. The total charge fits the original budget, including the tightest rooted list-coloring case. The thinning argument states which copy is conditioned on, and the bounded-game estimate gives its parameter range. The bounded-arity junction has an independent proof and an explicit comparison with Kawarabayashi and Yu. The introduction compares the ordinary, list and online coefficients with previous bounds.</p>"
 }
