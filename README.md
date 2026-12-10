@@ -1,6 +1,6 @@
 # Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors
 
-Qian Peng and Peiwei Wu · 10 December 2026 · v3.0.0
+Qian Peng and Peiwei Wu · 10 December 2026 · v3.0.1
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Concept DOI](https://doi.org/10.5281/zenodo.25021926)
 
@@ -39,10 +39,10 @@ shasum -a 256 -c release/SHA256SUMS.txt
 
 ## Authors and versions
 
-Qian Peng (corresponding author). [Email](mailto:qianpeng@student.unimelb.edu.au) · [ORCID 0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)
+Qian Peng (corresponding author). [Email](mailto:qianpeng@student.unimelb.edu.au)
 
-Peiwei Wu. [ORCID 0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)
+Peiwei Wu.
 
-Earlier versions are archived on Zenodo. [v1.0.0](https://doi.org/10.5281/zenodo.25021927) · [v2.0.0](https://doi.org/10.5281/zenodo.25024678)
+Earlier versions are archived on Zenodo. [v1.0.0](https://doi.org/10.5281/zenodo.25021927) · [v2.0.0](https://doi.org/10.5281/zenodo.25024678) · [v3.0.0](https://doi.org/10.5281/zenodo.25034971)
 
 [Citation metadata](CITATION.cff) · [Creative Commons Attribution 4.0 International](LICENSE)
