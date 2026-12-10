@@ -32,7 +32,8 @@
 \title{\bfseries Cumulative thinning, density localisation,\\
 and linear colouring bounds for graphs\\
 with excluded clique minors}
-\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[-1pt]
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[-1pt]
 {\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
 \and Peiwei Wu\\[-1pt]
 {\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
@@ -41,15 +42,13 @@ with excluded clique minors}
 \maketitle
 
 \begin{abstract}
-Let $h$ denote the largest order of a clique minor in a finite simple graph. We prove upper bounds of
-$53.695h$, $72.780h$ and $95.098h$ for the chromatic number, list chromatic number and paint number,
-respectively. For graphs excluding $K_P$ and having at most $P^{7/5}$ vertices, the corresponding
-bounds are $9.95P$, $9.96P$ and $23.55P$ when $\log P\ge735$. A sequence of fractional colourings
-charges each vertex for its cumulative survival through progressively smaller pools. Relative density
-localisation provides linked subgraphs small enough to use repeatedly. Preserving separator
-prescriptions when these subgraphs overlap, and sharing ordinary colours between a contracted
-separator and the routing paths, control the cost of assembling a clique minor. A separate density
-argument gives a paint bound of $47.39h$ through $h=e^{760}$.
+For every nonempty finite simple graph with Hadwiger number $h$, we prove that its chromatic number is less than
+$44.210h$, its list chromatic number is less than $48.618h$, and its paint number is less than $73.952h$. The
+ordinary bound improves to $43.911h$ for $h+1>e^{755}$. On at most $P^{7/5}$ vertices, exclusion of a $K_P$
+minor gives bounds of $9.033P$, $9.033P$ and $22.714P$ when $\log P\ge735$. We obtain these estimates by
+tracking the vertices missed in successive fractional colourings and by joining repeated terminals directly in a
+dense subgraph. A finite density bound and a second ordinary induction cover the orders at which the additive
+cost of starting the construction matters.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -66,58 +65,46 @@ offer. The least winning $M$ is $\chp(G)$. Presenting list names one at a time g
 $\chi\le\chl\le\chp$. All four parameters are zero on the empty graph.
 
 \begin{theorem}\label{thm:main}
-Every finite simple graph $G$, with $h=h(G)$, satisfies
+Every nonempty finite simple graph of Hadwiger number $h$ satisfies
 \[
- \chi(G)\le53.695h,\qquad \chl(G)\le72.780h,\qquad \chp(G)\le95.098h .
+ \chi(G)<44.210h,\qquad \chl(G)<48.618h,\qquad \chp(G)<73.952h .
 \]
-All three inequalities are strict when $G$ is nonempty. As $h(G)\to\infty$, the limit superiors of
-the three ratios are at most $53.694$, $72.779$ and $95.097$, respectively.
+If $h+1>e^{755}$, then $\chi(G)<43.911h$.
 \end{theorem}
 
 \begin{theorem}\label{thm:ranges}
 If $K_P\not\preceq G$, $|G|\le P^{7/5}$ and $\log P\ge735$, then
 \[
- \chi(G)<9.95P,\qquad \chl(G)<9.96P,\qquad \chp(G)<23.55P .
+ \chi(G)<9.032603P,\qquad \chl(G)<9.032694P,\qquad \chp(G)<22.713533P .
 \]
-For every nonempty $G$ the following bounds hold without a restriction on $|G|$.
+The following strict paint bounds hold at arbitrary graph order.
 \[
-\begin{array}{c|rrrrrr}
-\text{upper bound on }h(G)&33&65535&e^{400}&e^{500}&e^{650}&e^{760}\\
-\text{strict upper bound on }\chp(G)/h(G)&10&20&38.79&41.39&44.99&47.39
+\begin{array}{c|rrrrrrr}
+h\text{ at most}&33&65535&e^{400}&e^{500}&e^{620}&e^{650}&e^{760}\\
+\chp(G)/h\text{ less than}&10&20&38.79&41.39&44.21&44.99&47.39
 \end{array}
 \]
 \end{theorem}
 
-Reed and Seymour proved the fractional inequality $\chf(G)\le2h(G)$ \cite{RS}. Delcourt and Postle
-reduced the ordinary linear bound to colouring small minor-free graphs, and extracted small connected
-subgraphs at an absolute density threshold \cite{DP}. For explicit coefficients there are two
-distinct costs. Rounding a fractional colouring must leave enough connectivity to join the resulting
-branch sets. In a large host one must also preserve enough chromatic number after removing many
-linked subgraphs and their access paths.
+Kostochka's density bound and Thomason's asymptotic extremal function put the average degree of a
+$K_P$-minor-free graph on the scale $P\sqrt{\log P}$ \cite{Kost,Thom}. Greedy colouring at that scale loses the
+square-root factor. Reed and Seymour obtained $\chf(G)\le2h(G)$ by passing to fractional colouring \cite{RS}.
+Delcourt and Postle reduced the ordinary linear problem to the cost of colouring small minor-free graphs
+\cite{DP}. To obtain explicit constants in the list and online settings, we need a small-graph argument that
+still works when the offer at one vertex depends on decisions made elsewhere.
 
-For context, Norin and Steiner \cite{NS} obtained the ordinary linear bound, and OpenAI \cite{OAI} and
-Gu and Xu \cite{GX} obtained linear list bounds. Postle and Wood \cite{PW} gave the explicit ordinary
-and list coefficients $200$ and $219$. Our companion paper \cite{PPW} gave $99.417$, $114.047$ and
-$154.150$ in the three modes. The previous version of the present paper \cite{old} gave $67.584$,
-$87.993$ and $130.724$. We use these results for comparison. The proofs below use published journal
-theorems predating 2026.
+On a small graph we keep the record of vertices missed by successive fractional colourings. If this record has
+high fractional chromatic number, independent copies produce disjoint clique models. Connecting their branches
+would give the excluded minor. The cost of making these connections enters both the ordinary and online offer
+budgets (Section~\ref{sec:small}).
 
-On small graphs the obstruction to rounding is local. A vertex missed in several consecutive pools
-has already paid part of the cost of reaching the last one. A single exponential estimate tracks
-these earlier exposures, even when Lister adapts the next round. Independent copies then supply
-disjoint fractional obstructions, and a pair of dominating sets certifies that their deletion leaves
-the connecting graph intact (Section~\ref{sec:small}). The order bound covers every fixed
-$P(\log P)^C$ envelope for sufficiently large $P$.
-
-For a large graph we assign labels to the lines of a projective plane. Each point receives the
-labels on its incident lines, so every requested adjacency can be built inside one piece. The same
-label must then be joined across its pieces. Density localisation (Section~\ref{sec:density}) and a
-fractional vertex sample (Section~\ref{sec:separate}) supply a small region for each routing step.
-If pieces overlap, keeping the original boundary prescription avoids paying twice for connectivity.
-In ordinary colouring the boundary conflicts themselves form stars. Contracting them with the routed
-vertices still present lets both use one secondary palette (Sections~\ref{sec:reserve}
-and~\ref{sec:assembly}). A finite density estimate, proved in Section~\ref{sec:finite}, closes the
-induction at the integer orders where its additive reserve matters.
+On a large graph we distribute the labels of the desired clique among pieces indexed by points of a projective
+plane. Two labels meet in some piece, but a label may occur in many places. A dense junction joins all its
+occurrences. A quantitative refinement of the linkage method of Bollob\'as--Thomason and Thomas--Wollan
+\cite{BT,TW} prices a whole terminal set even when its groups have unequal sizes (Section~\ref{sec:density}). We
+keep a boundary prescription while assigning overlapping vertices to pieces, and use different offer rates
+within a single game to colour the paths and their neighbours (Sections~\ref{sec:reserve}--\ref{sec:assembly}).
+Section~\ref{sec:finite} supplies the finite density estimates needed to start both inductions.
 
 \paragraph{Conventions and published inputs.}
 Write $|G|=|V(G)|$ and $\dens(G)=e(G)/|G|$ for nonempty $G$. Clique orders and numbers of terminals are
@@ -170,28 +157,31 @@ edges across the cut. If even this cut is unavailable, expansion lets us join ra
 into disjoint branches whose minor is too dense.
 
 \begin{theorem}[Relative density localisation]\label{thm:local}
-Let $u=\log P\ge735$ and suppose $K_P\not\preceq G$. If $\dens(G)=d_*\ge P$, some nonempty induced
-subgraph has order at most $U=cPu^3$ and density at least $\gamma d_*$ for either choice
+Let $u=\log P\ge u_0$, $K_P\not\preceq G$ and $\dens(G)=d_*\ge P$. There is a nonempty induced subgraph of order
+at most $cPu^3$ and density at least $\gamma d_*$. The following parameters are admissible, where
+$c(t)=2(6553600\cdot30)^2t^{16}+10^{60}$.
 \[
- (\tau,c,\gamma)=(1/40000,10^{91},.9915)\quad\text{or}\quad(1/100000,10^{100},.9965).
+\begin{array}{l|rrrr}
+ &u_0&1/\tau&c&\gamma\\\hline
+\text{junction}&735&420000&10^{107}&49979/50000\\
+\text{district}&735&40000&10^{91}&.9915\\
+\text{junction}&606&18750&c(18750)&.9908\\
+\text{district}&606&900&c(900)&.809
+\end{array}
 \]
-Here $\tau$ is the splitting parameter in the proof.
 \end{theorem}
 \begin{proof}
-While the order $n>P^4$, apply the Alon--Seymour--Thomas separator theorem \cite{AST}. The separator has
-size at most $P^{3/2}\sqrt n$, and both interiors have size at most $2n/3$. Put the separator on both
-sides and keep the denser induced side. The two sides cover all edges and have total order at most
-$n(1+P^{3/2}/\sqrt n)$. Each new order is at most $0.8n$. Summing backwards from the last split, the sum
-of the relative losses is at most $P^{-1/2}/(1-\sqrt{0.8})<0.0001$.
+At order $n>P^4$ the Alon--Seymour--Thomas separator theorem \cite{AST} gives a separator of size at most
+$P^{3/2}\sqrt n$, with both interiors of size at most $2n/3$. Put the separator on both sides and keep the
+denser induced side. The sum of the side orders is at most $n(1+P^{3/2}/\sqrt n)$, and each side has order at
+most $.8n$. Summing the relative losses backwards gives at most $P^{-1/2}/(1-\sqrt{.8})<10P^{-1/2}$.
 
-At order $U<n\le P^4$ write $x=n/U$, $d=2e/n$ and $\eta=\tau x^{-1/24}$. Seek a partition $A,B,X$ for which
-\[
- \max(|A|,|B|)\le3n/4,\qquad |X|\le\eta n,\qquad e(A,B)\le\eta dn.
-\]
-The denser of $A\cup X$ and $B\cup X$ retains a fraction at least $(1-2\eta)/(1+\eta)\ge1-3\eta$ of the
-density and has order at most $0.8n$. Again summing backwards gives total loss at most
-$3\tau/(1-0.8^{1/24})$. Since $0.8^{1/24}<.991$, the two sums together are below $1-\gamma$ in each case. A product of retention
-fractions is at least one minus the sum of their losses, so in particular $d\ge P$ at each split.
+Put $U=cPu^3$. At $U<n\le P^4$ write $x=n/U$, $d=2e/n$ and $\eta=\tau x^{-1/16}$. Seek a partition $A,B,X$ with
+interiors of order at most $3n/4$, $|X|\le\eta n$, and $e(A,B)\le\eta dn$. The denser of the two sides including
+$X$ retains a fraction at least $(1-2\eta)/(1+\eta)\ge1-3\eta$ of the density. Its order is at most
+$(3/4+\tau)n<\beta^{16}n$, with $\beta=.9823$ at $735$ and $\beta=.9824$ at $606$. The losses sum backwards to
+at most $3\tau/(1-\beta)$, because each split occurs at $x>1$. In every row the two sums are below $1-\gamma$.
+The product of retentions exceeds one minus the sum of the losses, so $d\ge P$ at each split.
 
 Suppose the required partition fails. Put $D=d/\eta$, $\lambda=\eta d$, $a=\lambda/D=\eta^2$, and let
 $X$ consist of vertices of degree greater than $D$. Then $|X|\le\eta n$. From $G-X$ successively remove
@@ -236,31 +226,23 @@ pairs is therefore at least
 Here $s^2D/N\le1$ and $q\ge100$. This use of the unconditional expected discard count permits arbitrary
 dependence between the branches. Contraction now gives a minor of density greater than $aq/100$.
 
-For both parameter choices, $N\ge Ux/2$, $P\le d<60P\sqrt u$ and $1\le x\le P^3$.
-Thus $N/D\ge c\tau u^{5/2}/120\ge4$. The unrounded block count is at least
-$\tau^6\sqrt{UP/2}/(32768u)>200$, since $\eta^6=\tau^6x^{-1/4}$. Consequently
+Here $N\ge Ux/2$, $P\le d<60P\sqrt u$ and $1\le x\le P^3/(cu^3)$. Thus $N/D\ge c\tau u^{5/2}/120>4$. Before
+rounding, the block count is at least $\eta^6\sqrt{ND}/(32768u)>200$ since $c\tau^{12}>10^{18}$. Rounding down
+costs at most a factor two, both in this bound and in $qsD/N\ge\eta^6D/(65536u)$. In particular
 \[
- q\ge\frac{\eta^6\sqrt{ND}}{65536u},\qquad
- \mu\ge\frac{\eta^6D}{65536u}\ge\frac{\tau^5P^{3/8}}{65536u}>60u.
+ \mu\ge\frac{\eta^5P}{65536u}>60u,\qquad
+ \frac{aq}{100}\ge\frac{\eta^8\sqrt{UxP/2}}{6553600u}>30P\sqrt u .
 \]
-With $a\ge\tau^2P^{-1/4}$ and $N\le P^4$ this proves the asserted count tail. Finally
-\[
- \frac{aq}{100}\ge\frac{\tau^8x^{-1/3}\sqrt{UxP/2}}{6553600u}>30P\sqrt u,
-\]
-because $c>2(6553600\cdot30)^2\tau^{-16}$. This contradicts \eqref{eq:kost}.
-Each split is therefore possible, proving the theorem.
+For the first strict inequality, raising to the sixteenth power reduces the test to
+$\tau^{80}e^u(cu^3)^5>(65536\cdot60u^2)^{16}$. Its ratio increases for $u>17$. Since $a\ge\tau^2P^{-3/8}$, the
+count failure $Ne^{-\mu/3}$ is less than $a/1000$. In the last inequality the $x$ powers cancel and
+$c>2(6553600\cdot30)^2\tau^{-16}$. These comparisons hold at the respective left endpoints. The resulting minor
+contradicts \eqref{eq:kost}; hence every required split exists.
 \end{proof}
 
-The size multiplier also displays the dependence on the target loss. Take in $\eta$ a
-fixed $0<\tau\le1/40000$. The second splitting loss is then at most $3\tau/(1-0.8^{1/24})$, and the
-first tends to zero. In the last contradiction it suffices to take the multiplier of $Pu^3$ greater than
-$2(6553600\cdot30)^2\tau^{-16}$ for all sufficiently large $P$. If a single size formula for all $P\ge2$
-is desired at retention $0.9965$, one can take $10^{650}P(1+\log P)^3$. For $P<e^{735}$ run just the
-first separator reduction while above that size. Its last relative separator is smaller than
-$e^{735}/10^{325}<10^{-5}$, so the backwards geometric sum is below $0.0001$.
-
-\subsection{From retained density to prescribed paths}
-A linkage has to accommodate terminals supplied later. A dense subset may itself have a small cut, so we
+\subsection{From retained density to disjoint paths}
+Mader linked high density to the existence of highly connected subgraphs \cite{Mader}. A linkage here must
+accommodate terminals supplied later. A dense subset may itself have a small cut, so we
 first minimise its order subject to a shifted density inequality. This makes every relevant cut
 expensive and leaves enough surplus edges to invoke the terminal form of the Thomas--Wollan theorem.
 
@@ -280,7 +262,7 @@ gives the claimed density.
 \begin{lemma}\label{lem:linked}
 At density $\gamma j$, a graph contains an induced $(2j+1)$-connected, $j$-linked subgraph of order
 greater than $6j$ and minimum degree greater than $\gamma j$. One may take $\gamma=21/4$ for every
-$j\ge1$, and $\gamma=103/20$ for $j\ge10^9$.
+$j\ge1$, and $\gamma=5.1441$ for $j\ge10^9$.
 \end{lemma}
 \begin{proof}
 Use the minimal graph $H$ in Lemma~\ref{lem:core} with $b=2j$, $\mu=\gamma j$. Its order $m$ exceeds
@@ -293,8 +275,9 @@ second test the small-separation condition in their definition of a massed pair 
 connectivity.
 
 For $m\le10j$ the first test applies. For $m>10j$ and $\gamma=21/4$,
-$(\gamma-5)j(m-2j)>2j^2>\binom{2j}{2}$, so the second applies. With $\gamma=103/20$ the latter
-calculation applies for $m\ge46j/3$. In the gap suppose no linked subgraph exists, and successively peel
+$(\gamma-5)j(m-2j)>2j^2>\binom{2j}{2}$, so the second applies. With $\gamma=5.1441$ the latter
+calculation applies for $m\ge y_*j$, where $y_*=2+2/(\gamma-5)<16$. In the gap suppose no linked subgraph
+exists, and successively peel
 a minimum-degree vertex. For a current order $v$ up to $10j$ upper bounds on its degree are
 \[
  \begin{array}{c|cccc}
@@ -304,7 +287,7 @@ a minimum-degree vertex. For a current order $v$ up to $10j$ upper bounds on its
 \]
 The middle bounds follow by contraposition from \cite[Theorem 4.1]{TW} and agree at $4j$. Their sum with
 the outer bounds is at most $100j^2/3+7j/6$.
-For $10j<v\le46j/3$ a minimum degree of $v/2+j/1000$ would give a linked subgraph by sampling $10j$
+For $10j<v<y_*j$ a minimum degree of $v/2+j/1000$ would give a linked subgraph by sampling $10j$
 vertices uniformly. Conditional on inclusion, each vertex has expected degree at least
 $(10j-1)(v/2+j/1000)/(v-1)\ge5j+j/2000$. Hoeffding's inequality for sampling without replacement
 \cite{Hoeff} bounds the probability of any shortfall below $5j$ by $16j\exp(-j/20000000)<1$ for
@@ -313,22 +296,12 @@ $m=yj$,
 \[
  e(H)\le j^2\left(y^2/4+25/3+(y-10)/1000\right)+3j.
 \]
-Subtract the bracket from $(103/20)(y-2)$. The difference is concave and exceeds $1.5$ at each endpoint
-of $[10,46/3]$, contradicting $e(H)>(103/20)j(m-2j)$.
+Subtract the bracket from $\gamma(y-2)$. This concave quadratic exceeds $.015$ at both $10$ and $y_*$, whereas
+$3/j\le3\cdot10^{-9}$. This contradicts the shifted density of $H$.
 \end{proof}
 
-\begin{corollary}[Bounded junctions]\label{cor:junction}
-Put $\mathcal J=20600/1993<10.34$. For $\log P\ge735$, $P\le j\le12P$ and $K_P\not\preceq G$, intake
-$z(G)\ge\ceil{10.34j}+1$ gives a $j$-linked induced subgraph of minimum degree greater than $2j$ on at
-most $10^{100}P(\log P)^3$ vertices. The same conclusion holds if $z(G)>\ceil{\mathcal Jj}+1$.
-\end{corollary}
-\begin{proof}
-An induced subgraph has minimum degree at least $z(G)-1$, hence density at least $(z(G)-1)/2$. Apply
-Theorem~\ref{thm:local} and Lemma~\ref{lem:linked}, using $0.9965\mathcal J/2=5.15$.
-\end{proof}
+A linked graph can join a group of terminals by spending one path on each terminal after the first.
 
-We will repeatedly join terminals belonging to the same label. The following count allows a separate
-terminal to be held available even when its label occurs only once.
 \begin{lemma}[Knitting]\label{lem:knit}
 In a $j$-linked graph of minimum degree at least $2j$, a partition of $M\le2j$ terminals into $g$
 groups, $g_1$ of them singletons, can be realised by disjoint connected sets if $j\ge M-g+\ceil{g_1/2}$.
@@ -360,8 +333,114 @@ resulting connected classes on one side and delete unused vertices there. This i
 nonempty interior is deleted or contracted into the cut), and its contracted cut is a clique. Do the
 same on the opposite side. Permute the colours of the two $(r-1)$-colourings to agree on the classes,
 then lift and glue. This contradicts criticality. Thus $s>(r-1)/(1+2\gamma)$, first with $\gamma=21/4$,
-then with $\gamma=103/20$.
+then with $\gamma=5.1441$.
 \end{proof}
+
+\subsection{Joining groups of terminals directly}
+
+A label with many occurrences spends nearly one pair per occurrence if it is assembled by pair linkage. A forest
+can instead connect several occurrences in a single operation. We adapt the massed-pair reduction of Thomas and
+Wollan \cite{TW}, keeping track of how many ports a branch uses when a filled separator is lifted.
+
+Call $(H,X)$ \emph{knitted up to arity $a$} if every partition of $X$ into sets of size at most $a$ has disjoint
+connected realisations, one containing each part. An $m$-terminal junction has at least $m$ vertices and has
+this property for every $X$ of size at most $m$. Unused terminals may be padded as singleton parts.
+
+\begin{theorem}\label{thm:knit}
+Let $m\ge10^9$ and $2\le a\le m/10^6$ be integers. Every graph of density at least $4.0701m$ contains an induced
+$(m+1)$-connected $m$-terminal junction for arity $a$.
+\end{theorem}
+\begin{proof}
+First suppose $D\ge4m+8a$ is integral, $|H|\le2D$ and $\delta(H)\ge D-a$. We show that $H$ contains an
+$m$-terminal junction. If a cut of size $b<m$ splits $H$, the smaller interior $U$ has order at most $D-b/2$ and
+minimum degree at least $D-a-b$. Hence $2\delta(U)-|U|\ge D-2a-3b/2>2m$. In $U$ join consecutive terminals of
+each part in any ordering. Every nonadjacent pair has more than $2m$ common neighbours, enough to avoid the
+terminals and all earlier helpers.
+
+We may assume $H$ is $m$-connected. Fix a partition of $m$ terminals with $g$ nonsingleton parts, and put
+$j=m-g$. Among forests on at most $D-a$ vertices covering the terminals, each component containing terminals of
+exactly one part, minimise first the component count and then the order. Let $L$ be the occupied set and
+$R=H-L$. A singleton part occupies one vertex. For any $v\in R$ divide each tree it touches into connected cells
+rooted at its neighbours there, by simultaneous breadth-first growth. If a part of size $s$ supplies more than
+$s+1$ neighbours, retain its terminal-containing cells in the touched trees and join those cells through $v$. At
+least two cells disappear, and the other untouched trees stay fixed. This improves the forest. Thus each
+nonsingleton part supplies at most $s+1$ neighbours, and
+\[
+ \delta(R)\ge d_*=D-a-m-g\ge3j+7a+2g,\qquad
+ 3d_*-(2D-m)\ge2m-3g+5a>0.
+\]
+The remainder is nonempty by the minimum degree. If $|L|\ge D-a-7$, then $2\delta(R)-|R|\ge2j+5a-7$. If $R$ is
+disconnected, its smallest component $R_0$ has order at most $D-m/2$, and $2\delta(R_0)-|R_0|\ge 2j+m/2+6a$.
+Either case gives a $j$-linked graph by \cite[Theorem 4.1]{TW}: at order at least $4j$ the first degree
+comparison suffices. At order $v$ between $3j$ and $4j$ the bound $\delta\ge3j$ gives $3\delta\ge v+5j$. Its
+minimum degree exceeds $2j$. Otherwise $R$ is connected, every terminal has a neighbour there and its diameter
+is at most five, since three disjoint closed neighbourhoods on a six-edge geodesic would exceed $|R|$. We could
+join two unfinished trees of the same part using at most six vertices while staying within budget. Consequently
+the forest is finished in this last case.
+
+In a linked remainder transport the $m$ terminals disjointly into it, pinning those already inside. This uses
+$m$-connectivity and $|R_0|\ge3j\ge m$. Lemma~\ref{lem:knit} uses at most $m-g-b+\ceil{b/2}\le j$ pairs, with
+$b$ singleton parts. Reattach the transport paths. This proves the small-order assertion.
+
+Fix $D=4m+8a$. Write $\rho(W)=e(G)-e(G-W)$. Call $(G,X)$ massed if $|X|\le m$, $\rho(V-X)>D|V-X|$, and every
+separation $(A,B)$ with $X\subseteq A$, $|A\cap B|<|X|$, satisfies $\rho(B-A)\le D|B-A|$. Suppose a massed pair
+has a failing partition. Minimise $|G|$, then $\rho(V-X)$, then maximise $e(G[X])$ among such pairs. All
+cross-part edges may be assumed present on $X$: adding one cannot help a disjoint realisation of the failing
+partition.
+
+Call a separation rigid if $X\subseteq A$, $B-A\ne\varnothing$, and $(G[B],A\cap B)$ is knitted up to arity $a$.
+A solution in $A$ with its separator filled to a clique lifts. In every branch touching the separator send its
+terminals within the branch to their first contacts with it. Their paths avoid fill edges. Knit these ports on
+the other side and pad all unused separator vertices as singletons. Each branch uses at most one port per
+terminal. This argument also lifts solutions across successive filled sides.
+
+There is no rigid separation of order below $|X|$. Otherwise minimise its root side $A$ by inclusion and form
+the filled graph on $A$. Its first mass bound survives subtracting $\rho(B-A)$. If the second survives, the
+smaller pair and lifting yield a solution. If it fails, choose a violating heavy side $B'$ minimal by inclusion
+in the filled graph, with root side $A'$. Its pair at $A'\cap B'$ is massed: a smaller-order violation inside
+$B'$ extends to the whole graph by adjoining the outside to its root side, with a strictly smaller heavy side.
+The filled clique $A\cap B$ lies on one side of $(A',B')$. If it lies on the root side, the violation lifts
+directly to $G$, since fill edges do not touch the heavy interior. Otherwise the heavy side is knitted at its
+separator by order minimality. Lifting its solutions through $B$ produces a rigid separation with root side
+$A'\subsetneq A$. A rigid separation of order exactly $|X|$ would also solve the partition if $X$ links to its
+separator on the root side. If that linkage fails, a minimum smaller cut towards the separator has disjoint
+paths from the new boundary into the old one on its far side, by Menger. These paths and rigidity give a
+forbidden smaller rigid cut.
+
+Contract an edge $uv$ with an end outside $X$, retaining a root name when present. If the second mass inequality
+fails afterwards, choose a minimal violating heavy side. As above it is massed at its separator and hence is
+knitted by order minimality. If the contracted vertex is strictly on the root side the original cut violated
+mass. If it is in the heavy interior, expand it to lift the solution on the heavy side, giving a rigid
+separation of $G$. If it is in the separator, expand that separator to include both ends. Its order is at most
+$|X|$. The heavy interior still has excess mass. The expanded heavy side is proper, since otherwise its
+separator would include $X$ and a nonroot endpoint. Every smaller violating cut inside extends to $G$ with order
+below $|X|$, so its boundary pair is massed. Minimality again gives rigidity. Thus the second mass inequality
+survives contraction.
+
+The first bound must fail after contraction since a solution would lift. More than $D$ incident edges are lost.
+Apart from the contracted edge and duplicate neighbours, at most $a-1$ edges can become internal to $X$, by the
+cross-part edges of the failed partition. Each such $uv$ therefore has at least $D-a+1$ common neighbours.
+Deleting $uv$ cannot create a violating small cut: a newly permissible separation putting its ends on opposite
+shores contains all these common neighbours. Minimality of incident edge count now gives $\rho(V-X)\le
+D|V-X|+1$. Isolated nonroots can be deleted. Each root has an outside neighbour, since otherwise placing that
+root alone off the separator $X-\{x\}$ gives a heavy side of excess mass. The common-neighbour bound gives more
+than two exterior incidences at each root. Summing degrees over $V-X$, there is a nonroot of degree less than
+$2D$. Its closed neighbourhood has order at most $2D$ and minimum degree at least $D-a$, so contains the
+junction from the first part of the proof. Route $X$ disjointly to it, or take a minimum cut of order below
+$|X|$ separating $X$ from it. In the latter case disjoint paths from the cut to the junction within its side
+make the cut rigid. This proves that all massed pairs are knitted.
+
+Finally use the shifted minimal core of Lemma~\ref{lem:core} at shift $m$ and $\mu=4.0701m$. It is
+$(m+1)$-connected with degree above $\mu$. If its order $v$ is at most $2\floor{\mu}$, take
+$D'=\floor{\mu}\ge4m+8a$ in the first part, then transport in the core. Otherwise
+\[
+ (\mu-D)(v-m)>\binom m2,\qquad
+ (4.0701-4-8/10^6)(2\cdot4.0701-1-2/10^9)>1/2 .
+\]
+Subtracting at most $\binom m2$ terminal edges gives the first mass inequality for each $m$-set. Connectivity
+gives the second. The induced core is the required junction.
+\end{proof}
+
 
 \section{Cumulative thinning on small graphs}\label{sec:small}
 The fractional inequality supplies an independent set with a useful marginal at every vertex.
@@ -381,224 +460,201 @@ its witness has more than $b$ vertices. Deleting fewer than $b$ base vertices de
 clones, so the projection is $b$-connected. The whole blow-up of that projection contains the witness
 and has the claimed chromatic number after division by $s$.
 
-\subsection{A thinning schedule with permanent records}
-Let $u=\log P\ge735$, $n=|G|\le n_0=P^{7/5}$ and $R=P/(10^5u)$. The first stage uses
-$r_0=2P$ by Reed--Seymour \cite{RS}. Choose successive plane orders $d_i$ while $r_i>R$, setting
+\subsection{Permanent records and disjoint obstructions}
+Let $n_0=P^{7/5}$ and $u=\log P$. In the main schedule take $\epsilon=10^{-7}$, $\delta=10^{-5}$,
+$J=(1+\delta)/(1-\delta)$ and cleanup rank $R=P/(10^{12}u)$. Use $r_0=2P$ by \cite{RS}. A vertex progresses from
+a fractional pool to the next when its quota of missed offers expires. Its membership in the record of each
+completed stage is permanent.
+
+At a stage with fractional chromatic number at most $r$, we may limit the number of vertices served in one draw.
+A distribution on stable sets of its marked pool can have every marginal exactly $1/r$, by padding and thinning
+any optimum fractional colouring. Partition each outcome into blocks of size at most $B=\lceil n_0/(\delta
+r)\rceil$, giving each block the old probability. The total mass is at most $1+\delta$ since the split adds mass
+at most $\mathbb E|I|/B$. Pad and divide by $1+\delta$. Each eligible vertex now has marginal $1/((1+\delta)r)$
+and a single move serves at most $B$ vertices. The first rank is $2P$ by Reed and Seymour. Their fractional
+bound also applies separately to every induced pool and to the duals below.
+
+Let a stage reduce the cumulative target from $x_0$ to $x$, with $A=\log(x_0/x)$. A vertex with conditional
+service probability $b$ graduates after $\lceil A/((1-\delta)b)\rceil$ missed eligible offers. Its membership in
+the graduate set $U$ is permanent. For the offline games use successive bins with $b=1/((1+\delta)r)$. For
+lists, first distribute distinct names independently between the bins in proportion to their quotas, using
+$1+\delta$ times the total plus an integer ceiling. Fix a successful partition before running the experiments. A
+bin with quota $N$ has shortfall probability at most $\exp(-\delta^2N/3)$ per vertex. For an adversarial online
+game, all pools are tested after seeing the marks and before drawing the round's label. Stop on the first
+illegal pool, on exhaustion, or on termination. A fixed winning Lister has finite horizon since every nonempty
+round uses a token. The binomial tail estimates here also follow directly by exponential Markov applied to the
+Bernoulli product moment.
+
+For any fixed weights $0\le a_v\le1$ and a stage of threshold $r$, there is a common tilt $\theta$ satisfying
 \[
- q_i=d_i^2+d_i+1,\quad w_i=(d_i+1)P/q_i,\quad
- \rho_i=.16/q_i,\quad r_{i+1}=2.72w_i,\quad A_i=\log(\rho_{i-1}/\rho_i),
+\mathbb E\exp(\theta a(U))\le\exp(\theta x a(V)),\qquad
+ \theta\ge\frac{\delta^2 r}{4n_0},\qquad \theta\le\epsilon/20 . \tag{G}\label{eq:cumulative}
 \]
-where $\rho_{-1}=1$. Write $s$ for the number of these stages. Cleanup has threshold $R$.
-The offline orders are
+The moment bound also holds at every smaller nonnegative tilt by convexity. In fact $r\le2P$ and $P^{2/5}>10^8$
+here. To prove \eqref{eq:cumulative}, put $\alpha_j=1-(1-\delta)b_j$ and give each tracked vertex with $\ell$
+offers left at $j$ capital $a_v\alpha_j^\ell\prod_{k>j}\alpha_k^{N_k}$ through the target stage. Painting
+cancels its capital and graduation at the target freezes it. Intermediate graduations preserve it. For vertices
+exposed on the current step, write $Y$ for the served sum of their old capitals divided by their respective
+$\alpha_j$. The increment is $(1-\delta)\mathbb E[Y\mid\text{past}]-Y$. A label that can debit these vertices
+serves at most $B$ of them. Thus $Y\le D_0=B/\min\alpha_j$, $\min\alpha_j\ge1/2$. Take $\theta=\delta/D_0$. The
+chord bound for $\exp(-\theta Y)$ and $1-e^{-\delta}\ge\delta-\delta^2/2$ give conditional exponential gain at
+most one. Initial capital is at most $x a(V)$. Freezing at a stop proves \eqref{eq:cumulative}, including for a
+final handoff target at which no new rank is asserted.
+For lists we process each vertex on its first quota of eligible names in its bin. For painting we test all
+nested pools after Lister has marked, and then draw a label. Its probabilities are specified below. Capitals are
+frozen on a stop. For a bound uniform over all draws through stage $i$, take the largest block size up to $i$;
+ranks decrease, and a later label cannot debit an earlier vertex. This gives a single tilt for every fixed
+weight vector tested at that stage.
+
+The following construction fixes all the graph tests independently of the colour draws. It matters because a
+cut, a dual vector or a neighbourhood chosen \emph{after} the experiment cannot be inserted into
+\eqref{eq:cumulative} as though it had been fixed beforehand.
+
+Use a regular pair cover with $v$ groups, $q$ blocks and $h$ occurrences of each label. For a plane of order
+$d$, $(v,q,h)=(d^2+d+1,d^2+d+1,d+1)$. Order one is the triangle. For all pairs on $v$ groups, $q=\binom v2$ and
+$h=v-1$. In either case each block has relative load $h/q$. Set $w=hP/q$, $m=hP$, $\beta=qx$ and
+$\Gamma=5.1441$. Use lower bounds $L,C,S$ for
 \[
-\begin{gathered}
- 1,2,3,4,5,7,8,9,11,13,16,19,23,27,32,37,43,49,59,67,79,97,113,\\
- 128\cdot2^j\quad(j\ge0).
-\end{gathered}
+(1-x)^q,\quad(1-2x)^q,\quad
+ \frac{1-(1-x)^q}{qx}=\int_0^1(1-tx)^{q-1}\,dt .
 \]
-Order $d_0=1$ denotes the three vertices and three edges of a triangle. The other orders are prime
-powers. The online orders are $5,8,16,32,64$, followed by $256\cdot4^j$ for $j\ge0$.
-A vertex surviving its quota at $i$ enters stage $i+1$ and the permanent record $U_i$.
-Later painting never erases it from that record.
-
-A pool of fractional chromatic number at most $r$ has a distribution on stable sets with marginal
-exactly $1/r$ at each vertex. Divide a fractional colouring by $r$, pad at the empty set, and thin
-the incidences to equality. For stage $i$ split each outcome into blocks of size at most
-$B_i=\ceil{1000n_0/r_i}$ and give each block the old probability. The new mass is at most
-$1+\EE|I|/B_i\le1.001$. Padding and dividing by $1.001$ gives a random block with marginals
-$1/(1.001r_i)$. In cleanup use the original uncapped distribution at threshold $R$.
-
-\paragraph{Ordinary and list offers.}
-Give each stage $N_i=\ceil{1.001r_iA_i/.999}$ exposures and give cleanup $N_c=\ceil{2Ru}$.
-For ordinary colouring take that many common names in successive bins. For lists, assign each distinct
-name independently to a bin with probabilities proportional to the quotas, using
-$\ceil{1.001(\sum_{i<s}N_i+N_c)}$ names per vertex. The probability of any particular shortfall is at
-most $\exp[-N_j/(3\cdot10^6)]$. Here $N_j>R/20$ in every bin and $s+1<u$ by the schedule bounds below,
-so the sum over all vertices and bins is less than one. Fix successful bins before making independent
-copies of the experiment. In each bin process names in order, exposing each surviving vertex on its
-first quota of relevant names. Stop before serving a pool whose fractional chromatic number exceeds
-its threshold.
-
-\paragraph{Painting.}
-Using a different pool for every label of a round wastes the smaller demand of vertices that have
-already survived an early stage. A label for stage $i$ can serve every later stage at the same time.
-Take $g_{-1}=0$ and successive speeds
+We use the odd Bonferroni sum through degree seven, including complete expansions for smaller degrees. On the
+infinite tail use $L=1-\beta$, $C=1-2\beta$, $S=1-\beta/2$. Set
 \[
- 1.89,\quad 2.12,\quad 2.82,\quad 4,\quad 5.68,\qquad 9.33\cdot2^j\quad(j\ge0).
+k'=(C-2\epsilon)^{-1},\quad
+ d'=\frac{g_h+2\epsilon}{L-2\epsilon},\quad
+ B'=k'\beta+3\epsilon ,
 \]
-After seeing the marks, form a pool for each $i<s$ from all marks currently at $i$ or later,
-including cleanup, and a separate pool of cleanup marks. Stop if \emph{any} proposed pool exceeds its
-threshold, before drawing the label. Otherwise draw label $i$ with probability
-$p_i=(r_i/P)(g_i-g_{i-1})/4.86$. The remaining probability, greater than $.004$, goes to cleanup.
-Serve a random block of the labelled pool. Conditional on the marks in any legal round, a vertex at
-$j<s$ has service probability
 \[
- b_j=\sum_{\ell\le j}\frac{p_\ell}{1.001r_\ell}
-     =\frac{g_j}{4.86(1.001)P}<\frac1{1.001r_j}.
+W=\max\left(d'\beta+4\epsilon,\frac{2+8\epsilon}{S-3\epsilon}\right),\qquad
+ T_b=\max(49B'/16,\ 2B'+W+3\epsilon)+\epsilon . \tag{T}\label{eq:stage}
 \]
-The strict inequality uses decreasing $r_\ell$ and $\sum_{\ell\le j}p_\ell<1$. Advance the vertex
-after $N_j=\ceil{A_j/(.999b_j)}$ missed \emph{marks} and allow $\ceil{2Ru/.004}$ final marks.
-Successive conditioning bounds the probability of any fixed vertex missing all its legal cleanup
-opportunities by $e^{-2u}$. The same bound holds for the offline cleanup. Stop also on termination
-or a final missed cleanup offer. Against fixed lists or a fixed winning Lister the game has finite
-horizon, with at most $n$ times the token budget many nonempty rounds.
+Here $g_h=2\min\{\Gamma(h-1)/h,4.0701\}$. On the infinite tail take the uniform value $g_h=2(4.0701)$. The stage
+certifies $r_{\rm next}=T_b w$. Rounding this rank upwards is permitted.
+\begin{enumerate}
+\item Split the \emph{original graph} at separators of size below $k=\lceil k'm\rceil$ until a leaf has order at
+most $k$ or is $k$-connected. The sum of positive excesses $(|D|-k)_+$ at a level is at most $n$ and the depth
+is at most $n$, giving at most $2n^2+1$ nodes. By \eqref{eq:cumulative} all separators and small leaves contain
+fewer than $b=\lceil(k'\beta+2\epsilon)w\rceil$ graduates, off the exceptional events bounded below. In
+particular $b\le B'w$. If a record's fractional rank exceeds $T_bw$, fractional extraction yields a
+$b$-connected induced witness of rank greater than $Ww$.
+\item A witness cannot straddle a tested cut or fit in a small leaf. Against a losing list assignment or winning
+Lister some stage has $\Pr(\chi_f(U)>r_{\rm next})\ge1/(2s_0)$ where $s_0$ is the stage count. Indeed the first
+pool is legal, later pools belong to the preceding permanent records, and $\lceil2Ru\rceil$ eligible cleanup
+offers of fractional rank $R$ miss a fixed vertex with probability at most $e^{-2u}$. This also holds online
+after accounting for the cleanup label. Hence some fixed $k$-connected leaf has probability at least
+$\xi=1/[4s_0(2n^2+1)]$ of supporting rank above $Ww$. This leaf contains a fixed subgraph of minimum degree at
+least $\lceil d'm\rceil$. Otherwise fix a degeneracy order in the leaf. Every predecessor set has graduate mean
+parameter at most $d'\beta w+1$. Applying \eqref{eq:cumulative} and greedy colouring contradicts the leaf event,
+since its failure probabilities sum to less than $\xi$.
+\item In this leaf take $q$ independent experiments, set $X=\bigcup_j U^{(j)}$ there, and on each success scale
+a fractional dual to mass $Ww$. Weights are zero on failure. Assign each vertex of $X$ uniformly to one
+containing copy. Conditional on one copy, write $f_\ell(c)=\mathbb E[(c+Z)/(1+c+Z)]$, $Z\sim{\rm Bin}(\ell,x)$,
+for its forecast loss fraction after $c$ hits by the other copies. Revealing the next copy changes the weighted
+forecast by $\sum_v a'_v(1_{v\in U^{(j)}}-x)$ with predictable coefficients between zero and one, by the
+binomial recursion. Equation \eqref{eq:cumulative} bounds its exponential gain. Initially the forecast is at
+most $(1-S)Ww$. At the end expose the independent ownership coins and use $e^{\lambda a}\le1+\theta a$ for $0\le
+a\le1$, $\lambda=\log(1+\theta)$. Thus $\mathbb E e^{\lambda\,\mathrm{loss}}\le e^{\theta(1-S)Ww}$. Since
+$\lambda\ge(1-\epsilon/20)\theta$, retained mass exceeds $(S-2\epsilon)Ww$ outside a tail of probability at most
+$e^{-\epsilon\theta w}$. The strict margin in \eqref{eq:stage} absorbs label ceilings. In a block of size $\ell$
+give each group at most $\lceil P/v\rceil$ labels. Its requested number of private branches is at most
+$\ell\lceil P/v\rceil\le w+\ell$, and $2\ell\ll\epsilon w$. Reed--Seymour applied to the retained dual supplies
+the minor. Private branch sets from distinct copies are disjoint.
+\item Test fixed neighbour sets of sizes $k$ in the leaf and $\lceil d'm\rceil$ in the dense subgraph. For each
+disjoint family of $k$ singleton or edge objects used below also test its surviving count. The probability
+estimate for survival uses conditional exposure of copies. Give an untouched object a forecast of being ruined
+by the remaining copies using independent artificial hazard $a=x$ for a singleton and $a=2x$ for an edge. The
+actual hit indicator is bounded by the sum of record indicators at its endpoints. On revelation, the difference
+from the forecast is bounded above by a sum of centred vertex indicators as in \eqref{eq:cumulative}. The
+coefficient on each endpoint of an untouched object is the probability of no future artificial hit, hence at
+most one. Disjointness prevents coefficient accumulation. The initial ruined forecast is at most $(1-L)$ times
+the family size for singleton tests, or $(1-C)k$ for mixed objects. Consequently each respective survival
+fraction is at least $L-\epsilon$ or $C-\epsilon$ outside its exceptional event.
+\item Enumerate pairs of open-neighbourhood unions generated on either shore by at most
+$\lceil100(n/k)\log(2n)\rceil$ vertices apiece, each union of size at least $k$. For two such unions use
+singletons in their intersection and outside their union, up to $k$ objects. If they give fewer, complete to $k$
+with matching edges between their exclusive parts. A smaller matching gives a vertex cover that, together with
+the singletons, separates two nonempty remainders by fewer than $k$ vertices. Now suppose a separator of size
+less than $m$ splits the surviving leaf. Each interior vertex has more than $0.035k$ neighbours in its interior
+by $(L-\epsilon)k-m>0.035k$. Independent uniform samples within the two interiors give open dominating sets
+within the displayed size bound, by the union bound. Their unions avoid the opposite interiors. Every untouched
+certificate object must therefore meet the separator, whereas $(C-\epsilon)k>m$. The surviving minimum degree
+also exceeds $m$, so the surviving leaf is $m$-connected.
+\item The surviving dense subgraph has minimum degree above $g_h m$ and positive order by the neighbour tests.
+At the pair threshold use Lemma~\ref{lem:linked} with $j=(h-1)P$; at the other threshold apply
+Theorem~\ref{thm:knit} with $a=h$ and $m=hP$. The latter hypothesis holds throughout, since $h/m=1/P$. Choose
+disjoint exits for the $m$ private representatives, each of which has at least $m$ neighbours outside the union
+of records. Transport the exits to the junction in the $m$-connected surviving leaf. At the pair threshold knit
+by Lemma~\ref{lem:knit}, using $(h-1)P$ pairs. At the direct threshold realise the entire partition there. Each
+label is now connected, and each pair has a prescribed adjacency in a common block. This is a $K_P$ minor.
+\end{enumerate}
+In the cut test, a matching on the two exclusive parts exists because a smaller cover, together with the
+singletons, would separate the two sets of at least $k$ vertices. Certificate objects need not be chosen after
+the record is observed. For both sorts of cover, vertices in the same label group also meet in a block.
 
-\begin{lemma}[Cumulative graduation estimate]\label{lem:grad}
-For each $i<s$ there is a $\theta\in[r_i/(3\cdot10^6 n_0),.001]$ such that, for all deterministic
-$0\le a_v\le1$, with $a(T)=\sum_{v\in T}a_v$,
-\begin{equation}\label{eq:cumulative}
- \EE\exp(\theta a(U_i))\le\exp(\theta\rho_i a(V(G))).
-\end{equation}
-\end{lemma}
-\begin{proof}
-Offline set $b_j=1/(1.001r_j)$. In either case put $\alpha_j=1-.999b_j\ge1/2$, since $r_j>R$.
-A vertex at $j\le i$ with $\ell$ exposures left has capital
-$a_v\alpha_j^\ell\prod_{j<k\le i}\alpha_k^{N_k}$. Its capital vanishes on colouring before
-graduation from $i$ and is fixed at $a_v$ thereafter. The two formulas at an intermediate graduation
-agree. At a legal exposure let $x_v$ be the old capitals of exposed vertices at stages $j\le i$.
-Let $Y$ be the sum of $x_v/\alpha_j$ over those served. The expected debit is
-$\mu=\sum_v x_v b_j/\alpha_j$, and the capital change equals $.999\mu-Y$.
-
-For $\ell\le i$ we have $B_\ell\le B_i$, since the ranks strictly decrease. A label above $i$ debits
-no tracked capital, so $0\le Y\le D=B_i/\min_{j\le i}\alpha_j$. Put $\theta=.001/D$.
-The chord bound for $e^{-\theta Y}$ and $1-x\le e^{-x}$ bound the conditional exponential gain by
+\paragraph{Simultaneous tests.}
+Write $r$ for the current absolute rank. On the finite prefix $w>r/32$, $h<50P/r$, $x_{\rm prev}/x>1.001$, and
+$qx<.34$. These inequalities persist on doubling the plane order, using $1/(d+1)<(d+1)/(d^2+d+1)<1/d$. Since
+$r>R$, there are fewer than $3u$ stages, $q<2(50P/R)^2$, and $\log(1/\xi)<3u$. For every fixed test the exponent
+after integer allowances is at least
 \[
- \exp\{[.000999-(1-e^{-.001})]\mu/D\}\le1 .
+ T=\frac{\epsilon\delta^2 r^2}{128n_0}.
 \]
-Freeze capitals at a stop and iterate. Their initial sum is at most
-$a(V(G))\exp(-\sum_{j\le i}A_j)=\rho_i a(V(G))$, and their final sum dominates $a(U_i)$.
-The asserted lower bound on $\theta$ follows from $B_i\le1001n_0/r_i$.
-\end{proof}
+Indeed $\theta\ge \delta^2r/(4n_0)$; the ownership gap in the exponential estimate exceeds $\epsilon w$, and the
+fixed neighbour and object families have order at least $w$. The union bound for the pairs of dominating samples
+and the other fixed tests has log count below $1000e^{2u/5}u^2$: use $k\ge2P$, $n\le e^{7u/5}$ and the displayed
+sample length. The sum of this entropy and $q\log(1/\xi)$ is below $T/2$. The comparison holds at $u=735$ and
+improves thereafter by monotonicity of $e^{u/5}/u^4$ and $e^{3u/5}/u^5$. Also $2h\ll\epsilon w$ since
+$2q\ll\epsilon P$. Thus all the required tests can succeed simultaneously with the $q$ high-rank leaves. Every
+nonempty full-schedule bin has quota above $.0009R$, enough for the binomial list tests. This proves the stage
+implication, including its use against a fixed winning Lister.
 
-The first pool is always legal. A later pool lies in its preceding record, also when the pool is for
-cleanup, where $r_s\le R$. Since $ne^{-2u}<1/2$, a bad assignment or winning Lister forces
-\begin{equation}\label{eq:rare}
- \Prob(\chf(G[U_i])>r_{i+1})\ge1/(2s)
-\end{equation}
-for some $i<s$. Thus it suffices to turn many independent copies of this one obstruction into a minor.
+\subsection{Computing the offer budgets}
+The finite target grid starts at $1/12$. Multiply each next target by $63/64$ and round it down to the grid of
+denominator $10^{15}$. Try every prime-power plane order through 4096, the triangle, and all pairs on four
+through nine groups when $0.12\le qx\le0.33$. Keep only strict improvements of the best rank so far. Formula
+\eqref{eq:stage} is evaluated before rounding $r_{\rm next}/P$ up to denominator $10^{11}$. The choices
+constitute a certificate of attainable prices. An optimality assumption about this finite search is unnecessary.
 
-\subsection{Locating and joining disjoint obstructions}
-Abbreviate $r=r_i$, $d=d_i$, $q=q_i$, $w=w_i$, $\rho=\rho_i$, $m=(d+1)P$ and $k=\ceil{1.55m}$.
-Before any experiment split induced subgraphs at separators of size less than $k$ until every leaf
-has order at most $k$ or is $k$-connected. At each level the sum of $(|D|-k)_+$ over nodes is at most
-$n$, since child interiors are nonempty and the overlap has size less than $k$. The depth is at most
-$n$, hence this binary tree has at most $2n^2+1$ nodes. Test every separator and small leaf against
-$U_i$. The mean parameter in \eqref{eq:cumulative} is at most $k\rho<.249w$. Outside its upper-tail
-exceptions every intersection has size below $.250w$. Fractional extraction on \eqref{eq:rare} at
-$b=\ceil{.250w}<.251w$ retains rank greater than $2.215w$, since $2.72w>49b/16$.
-The witness cannot straddle a tested cut or fit in a small leaf. Thus a fixed $k$-connected leaf
-$J$ has
+For both modes attach the uniform $\beta=.21$ plane tail at $d=4096$. Discard prefix records below the
+attachment rank or beyond the attachment target. After attachment repeatedly double $d$ and use the
+\emph{unrounded} uniform $T_b(d+1)P/(d^2+d+1)$ until rank at most $R$. If $c_t$ denotes the tail's uniform
+$T_b$, then $2<c_t<3$, $r_{\rm next}/P<c_t/d$ and the next log gap is below $\log4$. The offline normalized sum
+through the last finite gap is $J\sum_i(r_i/P)A_i$. The tail adds at most $2Jc_t\log(4)/d$. Cleanup and ceilings
+add at most $2\cdot10^{-12}+\epsilon$. Lists take another factor $1+\delta$ and final $\epsilon$ allowance.
+
+Online, choose nondecreasing speeds $g_i$, $g_{-1}=0$. A label $i$ serves the union of all marked vertices at
+stages $i$ and later, including cleanup. Its unnormalized mass is $(r_i/P)(g_i-g_{i-1})$. Write $M$ for an upper
+bound on their sum and assign label probabilities by scaling by $(1-10^{-6})/M$. Give the remaining probability
+to cleanup. Thus active stage $i$ receives conditional service probability
 \[
- \Prob(\chf(G[U_i\cap V(J)])>2.215w)\ge\xi=[4s(2n^2+1)]^{-1}.
+b_i=\frac{(1-10^{-6})g_i}{(1+\delta)MP}.
 \]
-The probability bounds used here and below are given shortly. If $J$ had no subgraph of minimum
-degree at least $\ceil{13m}$, its degeneracy order would give predecessor tests of mean parameter
-below $2.081w$. Outside their exceptions every intersection has size below $2.09w$, and greedy
-colouring takes at most $2.09w+1<2.215w$ colours. The exceptional probability is less than $\xi$.
-Fix a subgraph of the required minimum degree.
-
-Take $q$ independent copies, and let $W_j$ be the record restricted to $J$ in copy $j$, $X=\bigcup W_j$.
-The high-fractional events all occur with probability at least $\xi^q$. In each successful copy choose a
-fractional colouring dual on $W_j$ scaled to mass $W=2.215w$. Give the vertices weight zero on failure.
-Its weights $a_z$ lie in $[0,1]$ and sum to at most one on each independent set. Assign each vertex of
-$X$ independently and uniformly to one containing copy. We give a tail estimate for the weight lost by a
-fixed copy \emph{before} conditioning on success of the others.
-
-Conditional on this copy, expose the other copies one at a time. If a vertex has already been hit $c$
-times and $\ell$ copies remain, put
+For finite blocks put $z_i=(r_i-r_{i+1})/P$. Merge two consecutive blocks when their ratios $(\sum A_i)/(\sum
+z_i)$ would give decreasing speeds. Use the outward square root of each resulting ratio, clipped at
+$g_*=\sqrt{2d\log(4)/c_t}$ rounded upwards. This is a feasible sequence. The cost is evaluated at the actual
+rounded speeds, so optimality or unbiased rounding is not required. On the tail the speeds are $g_*t^j$ with
+$t=1414214/10^6$. Beyond the first tail increment the extra mass is at most $(c_t/d)g_*(t-1)/(2-t)$ and the
+remaining duration is at most $(\log4/g_*)t/(t-1)$ by geometric summation. If $H_0$ denotes the resulting upper
+estimate on $\sum A_i/g_i$, the price is at most
 \[
- f_\ell(c)=\EE\frac{c+Y}{1+c+Y},\qquad Y\sim\operatorname{Bin}(\ell,\rho).
+J M H_0/(1-10^{-6})+2\cdot10^{-12}/10^{-6}+\epsilon .
 \]
-The change of $\sum_z a_z f_\ell(c_z)$ is a sum of terms
-$a'_z(\mathbf1_{\{z\in W_j\}}-\rho)$, with predictable coefficients
-$a'_z=a_z(f_{\ell-1}(c_z+1)-f_{\ell-1}(c_z))\in[0,1]$.
-Lemma~\ref{lem:grad} bounds the conditional exponential of the change by one. The initial potential is
-at most $W(q-1)\rho/2$ since $c/(1+c)\le c/2$ for integer $c\ge0$. The final potential is the
-conditional expected lost mass. For $\lambda=\log(1+\theta)$ use $e^{\lambda a_z}\le1+\theta a_z$ and
-the independent ownership coins. The unconditional exponential moment of the lost mass is at most
-$\exp(\theta W(q-1)\rho/2)$. As $\lambda\ge.999\theta$ and $q\rho=.16$, the probability of losing $.200w$ is at most
-$\exp(-.02\theta w)$. Thus on simultaneous successes outside these exceptions every private set
-has fractional chromatic number greater than $2.015w$. For $\nu=\ceil{P/q}$ we have
-$2(d+1)\nu\le2w+2(d+1)<2.015w$ by the schedule estimates below. Reed--Seymour supplies disjoint
-$K_{(d+1)\nu}$ models in the private sets.
+Cleanup can use its own label on any eligible mark. The conditional miss probability through its quota is at
+most $e^{-2u}$ even if none of the other labels paints a cleanup vertex. The $\epsilon P$ allowance exceeds the
+at most $3u+2$ stage and final ceilings. There are 992 finite transitions including attachment. The resulting
+upper endpoints, rounded outwards to nine decimal places, are $9.032602682$, $9.032693108$ and $22.713532750$,
+in units of $P$. For lists we multiply the unrounded offline cost by $1+\delta$ and add $\epsilon$ for final
+rounding. The tighter six-decimal inequalities in Theorem~\ref{thm:ranges} follow. The exact targets, ranks and
+speeds are recorded in the numerical certificate.
 
-\paragraph{Two dominating sets certify a cut.}
-For each vertex in $J$ fix $k$ neighbours, and for each vertex of the dense subgraph fix $\ceil{13m}$
-neighbours in it. Test that $X$ meets each fixed set in fewer than $0.17$ times its size. The same test
-will be made on certain sets of size between $k$ and $2k$. It is valid for $X$ because a union indicator
-is bounded by the sum of the $q$ indicators, so the exponential moments multiply with mean upper
-estimate $q\rho$ times the set size.
-
-Let $b_0=\ceil{10(n/k)\log(2n)}$. Enumerate ordered pairs $D_1,D_2$ of unions of open neighbourhoods in
-$J$, each generated by at most $b_0$ vertices, with $|D_1|,|D_2|\ge k$. Put $I=D_1\cap D_2$ and
-$E=V(J)\setminus(D_1\cup D_2)$. If $|I\cup E|\ge k$, fix $k$ singleton objects there. Otherwise take
-every vertex of $I\cup E$ as a singleton and a matching of size $k-|I\cup E|$ between $D_1\setminus I$
-and $D_2\setminus I$. K\"onig's theorem supplies the matching. A smaller vertex cover together with
-$I\cup E$ would have size less than $k$, leave a vertex on each shore and separate $J$. Test the union
-of the vertices of the $k$ disjoint objects.
-
-If a separator $S$ of size less than $m$ cuts $J-X$ into two nonempty interiors, each interior vertex
-has more than $(0.83-1/1.55)k>0.18k$ neighbours in its interior. A sample of $b_0$ vertices there with
-replacement open-dominates the interior with positive probability, since the failure probability is at
-most $n\exp(-0.18kb_0/n)<1$. The resulting two neighbourhood unions cover their respective interiors,
-avoid the opposite interiors, and have size at least $k$ because each contains a full neighbourhood in
-$J$. Every singleton of their certificate lies in $S\cup X$. A matching edge missing $S\cup X$ would
-join opposite interiors. Thus the $k$ objects require at least $k$ hits, whereas the two sets supply
-fewer than $0.34k+k/1.55<k$. Also $J-X$ is nonempty and has minimum degree greater than $0.83k>m$ by the
-neighbour tests. Hence it is $m$-connected. The dense subgraph has surviving vertices by its neighbour
-tests, and there its minimum degree exceeds $0.83(13)m$. This leaves density above $5.25m$ and so, by
-Lemma~\ref{lem:linked}, an $m$-linked subgraph.
-
-\paragraph{Simultaneous choices.}
-The schedules give $w>r/12$ and $d\le20P/r\le2\cdot10^6u$. These inequalities follow directly on
-the finite prefixes, and persist when consecutive orders double or quadruple by the formula for
-$(d+1)/q$. Beyond the prefixes $r_{i+1}<2.72P/d_i$, so
-$s+1<25+\ceil{\log_2(10^7u)}<u$. In particular $2(d+1)<.01w$, $q<10^{13}u^2$ and
-$\log(1/\xi)<3u$. All fixed tests above have failure probability at most $e^{-T}$ with
-\[
- T=\frac{r^2}{10^{13}n_0}\ge\frac{e^{.6u}}{10^{23}u^2}.
-\]
-The least one-copy gap is $.001w$, the ownership exponent exceeds $.02\theta w$, and every union
-test has gap at least $.01k$. Use $\theta\ge r/(3\cdot10^6 n_0)$ in each estimate. The pairs of
-neighbourhood unions number at most $(n+1)^{2+2b_0}$, where $b_0=\ceil{10(n/k)\log(2n)}$ and
-$k>3P$. Adding at most $20(n^2+q+1)$ other tests gives a logarithm below $100e^{.4u}u^2$.
-Both this logarithm and $q\log(1/\xi)$ are below $T/2$ for $u\ge735$, since the ratios of the
-exponentials to the corresponding powers of $u$ increase from the left endpoint.
-In particular $(2n^2+1)e^{-T}<1/(4s)$ and $ne^{-T}<\xi$, as used for a single copy.
-The simultaneous-success probability $\xi^q$ therefore exceeds the total exceptional probability.
-
-Index the private models by lines of the plane over $\mathbb F_d$, or by the three edges of the
-triangle for $d=1$. Distribute $P$ labels over its points, at most $\nu=\ceil{P/q}$ per point.
-For prime-power $d$, the roots of $x^d-x$ in its splitting field over the prime field are distinct
-and form $\mathbb F_d$. The points and lines are the one- and two-dimensional subspaces of $\mathbb F_d^3$.
-Each line has $d+1$ points and each pair of points occurs on a line. Give the labels on a line
-distinct branches in its model. Each label occurs $d+1$ times. At the $m$ representatives choose
-distinct outside neighbours, possible since each has more than $.83k>m$ neighbours outside $X$.
-In $J-X$ use Menger to transport them to the linked subgraph, keeping trivial paths and truncating
-at first entry. Lemma~\ref{lem:knit} joins equal labels there. Their branch sets have every required
-adjacency and give a forbidden $K_P$.
-
-\paragraph{Summing the offers.}
-Offline sum $(1001/999)(r_i/P)A_i$ and add $1/50000$ for cleanup. After $d=128$ the unscaled
-remaining sum is at most $2(2.72)\log(4)/128$ since $(d+1)/q<1/d$ and $q(2d)/q(d)<4$.
-Online, after $d=256$ the unnormalised label mass still to be assigned is at most
-$2(2.72)(9.33)/256$. The successive increments are bounded by a geometric series of ratio $1/2$. Including
-the prefix gives total mass less than $4.86(.996)$. The remaining sum of $A_i/g_i$ is at most
-$\log(16)/9.33$, since the speeds double. Multiply the full sum by $4.86(1001/999)$ and add
-$1/200$ for cleanup. Truncation can only increase cleanup probability. Ceilings cost less than
-$10^{-7}$ in each normalised sum. Lists allow the extra binning factor $1.001$ and the final
-ceiling. Outward upper endpoints for the resulting budgets are
-\[
- 9.933394,\qquad 9.943328,\qquad 23.530806.
-\]
-This proves the small-order assertion of Theorem~\ref{thm:ranges}.
-
-The accounting distinction is visible in the functional. Fresh stages charge
-$\sum_i r_i\log(1/\rho_i)$. Permanent records charge
-$\sum_i r_i\log(\rho_{i-1}/\rho_i)$ for the same targets. For $q$ independent copies with common
-marginal $\rho$, the conditional share of a uniformly assigned hit is
-$[1-(1-\rho)^q]/(q\rho)$, by integrating $(1-\rho+\rho x)^{q-1}$ on $[0,1]$.
-The total probability available for ownership is precisely the union probability. The saving comes from carrying earlier exposures forward to the next threshold.
+\paragraph{The smaller ordinary cutoff.}
+For $u\ge606$ run the same grid with $\epsilon=10^{-4}$, $\delta=10^{-3}$ and $R=P/(10^5u)$. Recompute all ranks
+at these parameters. The same 992-step construction and the same concentration formula apply. Even at $u=606$,
+$T/(1000e^{2u/5}u^2)>3\cdot10^{15}$ for $r\ge R$. Cleanup costs $2\cdot10^{-5}P$ and all stage ceilings together
+cost less than $10^{-7}P$, since $3u+2<10^{-7}P$. Including both gives an upper endpoint of $9.054383267P$, and
+we use the convenient price $9.054464P$. Where a list bound on a bounded auxiliary core is needed, binning once
+more gives $(1+\delta)9.054464P+\epsilon P$. Only an ordinary large-graph induction is needed at this cutoff.
 
 \section{A finite density bridge}\label{sec:finite}
 The recursive construction uses an additive reserve which is harmless at large clique order. To
@@ -610,10 +666,10 @@ For the latter event it pays to distinguish several thresholds of common neighbo
 For each column of the following table, a nonempty graph of density at least $DH$ contains a $K_H$
 minor whenever $65536\le H\le e^{u_0+.001}$.
 \[
-\begin{array}{c|rrrr}
- u_0&400&500&650&760\\
- D&19.39&20.69&22.49&23.69\\
- \text{strict lower bound on block surplus}&.000295&.000279&.000172&.000200
+\begin{array}{c|rrrrr}
+ u_0&400&500&620&650&760\\
+ D&19.39&20.69&22.10&22.49&23.69\\
+ \text{strict lower bound on block surplus}&.000295&.000279&.000264&.000172&.000200
 \end{array}
 \]
 \end{theorem}
@@ -692,63 +748,23 @@ over its vertex degrees $i$. Otherwise disconnection separates at least $f(b-f)$
  D_b=b\sum_{i=0}^{f-2}\frac{\binom{b-1}{i}}{i+1}p_0^i(1-p_0)^{b-1-i}
        +\frac{\binom b2 q\rho}{f(b-f)} .
 \end{equation}
-Tables~\ref{tab:clusters} and~\ref{tab:windows} specify all inputs. In each column the order windows
-cover $[d,2D]$ without gaps. Substitution into \eqref{eq:missing}--\eqref{eq:disconnect} gives the
-strict surplus bounds in the theorem.
+For each endpoint the complete rational input consists of the rows in the accompanying certificate. The
+following table gives the number of cluster tests, the number of order windows and the minimum of the left side
+of \eqref{eq:finitecondition}, rounded down. Window endpoints start at $d=D-.01$ and end at $2D$ with
+consecutive intervals sharing their endpoint.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$u_0$&$D$&Clusters&Windows&Minimum surplus\\\midrule
+400&19.39&29&6&0.000295690162\\
+500&20.69&29&7&0.000279770568\\
+620&22.10&28&9&0.000264225147\\
+650&22.49&28&10&0.000172285845\\
+760&23.69&29&9&0.000200851508\\
+\bottomrule\end{tabular}\end{center}
+At $u_0=620$, the window $[22.09,27.90]$ uses $b=22$, $f=4$ and $\eta=.00281$.
+The 28 cluster tests span $C=11.1$ to $C=22.3$ and $A=.03$ to $A=4.95$.
+Each disconnection and missing-pair test is evaluated by the rational formulae above.
 \end{proof}
-
-\begin{table}[htbp]\centering\footnotesize
-\caption{Cluster parameters $(C_j,A_j,b,\eta)$ for the common-neighbour thresholds.}\label{tab:clusters}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}cccc@{}}\toprule
-$u_0=400$&$u_0=500$&$u_0=650$&$u_0=760$\\\midrule
-$(9.1,.03,9,.00281)$&$(10.1,.03,10,.00076)$&$(11.1,.02,11,.00008)$&$(12.1,.03,12,.0004)$\\
-$(11.1,.23,11,.00466)$&$(12.1,.22,12,.00375)$&$(13.1,.17,13,.00332)$&$(14.1,.18,14,.00235)$\\
-$(12.1,.45,12,.00483)$&$(13.1,.42,13,.00413)$&$(14.1,.33,14,.00441)$&$(15.1,.34,15,.00382)$\\
-$(12.7,.57,12,.04606)$&$(13.9,.54,13,.05009)$&$(15.1,.55,15,.00339)$&$(16.1,.56,16,.00365)$\\
-$(13.1,.76,13,.0042)$&$(14.1,.71,14,.00446)$&$(15.7,.67,15,.03645)$&$(16.8,.68,16,.04128)$\\
-$(13.4,.89,13,.02437)$&$(14.5,.83,14,.02684)$&$(16.1,.86,16,.00361)$&$(17.1,.85,17,.00324)$\\
-$(14.1,1.18,14,.00433)$&$(15.1,1.08,15,.00383)$&$(16.5,.99,16,.02318)$&$(17.5,.98,17,.02456)$\\
-$(14.3,1.32,14,.01707)$&$(15.3,1.2,15,.01526)$&$(17.1,1.24,17,.00308)$&$(18.1,1.21,18,.0027)$\\
-$(14.7,1.44,14,.03921)$&$(15.8,1.33,15,.04406)$&$(17.3,1.37,17,.01376)$&$(18.3,1.33,18,.01212)$\\
-$(15.1,1.69,15,.00403)$&$(16.1,1.54,16,.00343)$&$(17.8,1.5,17,.03957)$&$(18.8,1.45,18,.03532)$\\
-$(15.3,1.87,15,.01507)$&$(16.3,1.71,16,.01501)$&$(18.1,1.71,18,.00302)$&$(19.1,1.66,19,.00278)$\\
-$(15.6,2.01,15,.03326)$&$(16.7,1.85,16,.03585)$&$(18.3,1.87,18,.0124)$&$(19.3,1.81,19,.01177)$\\
-$(16,2.13,15,.05429)$&$(17.1,2.09,17,.00324)$&$(18.7,2.01,18,.03081)$&$(19.7,1.94,19,.02977)$\\
-$(16.1,2.28,16,.00353)$&$(17.2,2.22,17,.00819)$&$(19.1,2.25,19,.00275)$&$(20.1,2.17,20,.00244)$\\
-$(16.2,2.43,16,.00884)$&$(17.4,2.36,17,.01902)$&$(19.2,2.38,19,.00722)$&$(20.2,2.3,20,.00705)$\\
-$(16.4,2.59,16,.02015)$&$(17.7,2.48,17,.03304)$&$(19.4,2.51,19,.01628)$&$(20.4,2.42,20,.016)$\\
-$(16.7,2.74,16,.03711)$&$(18.1,2.71,18,.00289)$&$(19.7,2.63,19,.02954)$&$(20.8,2.56,20,.03342)$\\
-$(17.1,2.95,17,.00317)$&$(18.2,2.88,18,.00782)$&$(20.1,2.86,20,.00249)$&$(21.1,2.75,21,.00219)$\\
-$(17.2,3.15,17,.00874)$&$(18.4,3.05,18,.01802)$&$(20.2,3.03,20,.00714)$&$(21.2,2.91,21,.0065)$\\
-$(17.4,3.34,17,.01944)$&$(18.7,3.2,18,.03196)$&$(20.4,3.19,20,.01641)$&$(21.4,3.06,21,.01534)$\\
-$(17.6,3.46,17,.02916)$&$(19,3.32,18,.04656)$&$(20.7,3.33,20,.02893)$&$(21.7,3.19,21,.02743)$\\
-$(17.9,3.61,17,.04502)$&$(19.2,3.61,19,.00737)$&$(21.1,3.53,21,.00221)$&$(22.1,3.4,22,.00208)$\\
-$(18.2,3.93,18,.00813)$&$(19.3,3.73,19,.01243)$&$(21.2,3.74,21,.00671)$&$(22.2,3.59,22,.00621)$\\
-$(18.3,4.06,18,.01324)$&$(19.5,3.88,19,.02161)$&$(21.4,3.93,21,.0156)$&$(22.4,3.76,22,.0141)$\\
-$(18.5,4.23,18,.02277)$&$(19.8,4.04,19,.03484)$&$(21.6,4.05,21,.02412)$&$(22.6,3.88,22,.02314)$\\
-$(18.7,4.36,18,.03236)$&$(20.1,4.17,19,.04779)$&$(21.9,4.19,21,.03686)$&$(22.9,4,22,.03383)$\\
-$(19,4.52,18,.04648)$&$(20.2,4.41,20,.00719)$&$(22.2,4.51,22,.00633)$&$(23.2,4.33,23,.00593)$\\
-$(19.2,4.76,19,.00731)$&$(20.3,4.54,20,.01164)$&$(22.3,4.63,22,.01021)$&$(23.3,4.45,23,.01006)$\\
-$(19.3,4.91,19,.01193)$&$(20.5,4.72,20,.02082)$&&$(23.5,4.6,23,.01772)$\\
-\bottomrule\end{tabular}
-\end{table}
-
-\begin{table}[htbp]\centering\footnotesize
-\caption{Order windows $(L,U,b,f,\eta)$ for the telescoping test.}\label{tab:windows}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}cccc@{}}\toprule
-$u_0=400$&$u_0=500$&$u_0=650$&$u_0=760$\\\midrule
-$(19.38,26.17,19,4,.01828)$&$(20.68,27.01,20,4,.03118)$&$(22.48,28.59,22,5,.02018)$&$(23.68,29.56,23,5,.02679)$\\
-$(26.17,34.01,25,7,.00957)$&$(27.01,34.99,26,7,.02753)$&$(28.59,35.88,28,7,.01887)$&$(29.56,36.31,29,7,.01763)$\\
-$(34.01,36.36,26,8,.01851)$&$(34.99,38.68,29,9,.01044)$&$(35.88,41.64,32,10,.01525)$&$(36.31,43.32,34,10,.01472)$\\
-$(36.36,37.62,27,8,.01326)$&$(38.68,39.84,30,9,.00725)$&$(41.64,42.66,33,10,.00935)$&$(43.32,44.92,35,11,.01521)$\\
-$(37.62,38.52,28,8,.00742)$&$(39.84,40.64,30,9,.01361)$&$(42.66,43.4,34,11,.00466)$&$(44.92,45.76,36,11,.00809)$\\
-$(38.52,38.78,28,8,.00896)$&$(40.64,41.25,31,9,.00619)$&$(43.4,43.99,34,10,.00757)$&$(45.76,46.37,36,11,.01339)$\\
-&$(41.25,41.38,31,9,.00682)$&$(43.99,44.43,34,10,.01075)$&$(46.37,46.85,37,11,.00545)$\\
-&&$(44.43,44.72,34,10,.01346)$&$(46.85,47.25,37,11,.00749)$\\
-&&$(44.72,44.91,35,11,.00446)$&$(47.25,47.38,37,11,.00829)$\\
-&&$(44.91,44.98,35,11,.00471)$&\\
-\bottomrule\end{tabular}
-\end{table}
 
 \begin{corollary}\label{cor:finite}
 The finite-order assertions of Theorem~\ref{thm:ranges} hold.
@@ -820,48 +836,34 @@ bound. We shall split the used vertices into a small set and a part that can be 
 same small set can absorb the difficult vertices of a prescribed separator. This is particularly helpful
 online, where a fresh offer cannot be saved for a later round.
 
-Write $P$ for an excluded clique order, $u=\log P\ge735$, and let $S_z$ be $9.95,9.96,23.55$ in the three modes, respectively, and put
-$x=\max(16.09,S_z+.001)$, $L=x-.001$ and $\omega=P^{.9}$. Two counting facts will be used
-throughout. From \eqref{eq:np}, for disjoint $A,T$,
+Write $P$ for the excluded order, $u=\log P$, $\omega=P^{.9}$, and $S_C,S_L,S_{\rm P}$ for the three small-graph
+prices per $P$. For disjoint $A,T$, \eqref{eq:np} and the arithmetic--geometric mean inequality give
 \begin{equation}\label{eq:inc}
- e(A,T)\ge(1+\eta)P|T|\quad\Longrightarrow\quad
- |T|\le f_\eta|A|,\qquad f_\eta=6400^2u/\eta^2+2/\eta .
+ e(A,T)\ge(1+\eta)P|T|\ \Longrightarrow\ |T|\le f_\eta|A|,\qquad
+ f_\eta=6400^2u/\eta^2+2/\eta .
 \end{equation}
-Indeed bound $6400\sqrt{u|A||T|}$ by $\eta|T|/2+6400^2u|A|/(2\eta)$. Write $f=f_{.02}$. Also at most
-$\binom{|A|}{2}$ outside vertices have at least $P$ neighbours in $A$. Give each such vertex an unused
-pair of its neighbours. If this fails, all pairs of some $P$ neighbours already have distinct outside
-representatives, giving a subdivision of $K_P$.
+Also at most $\binom{|A|}{2}$ outside vertices have at least $P$ neighbours in $A$. Give each such vertex an
+unused pair of neighbours; a failure yields a subdivision of $K_P$ using the pairs already assigned.
 
 \begin{lemma}[Deleting a routed set]\label{lem:delete}
-Let $X,Y$ be disjoint with $(1+f)|X|\le P^{7/5}$. Suppose $\dens(G[Y_0])\le7.53P$ for all nonempty
-$Y_0\subseteq Y$ and every vertex outside $X\cup Y$ has at most $6.03P$ neighbours in $Y$. Then
-\[
- z(G)\le z(G-X-Y)+xP.
-\]
+Suppose a set consists of a core $V_0$ of order at most $P^{7/5}$ and a remainder $Y'$ which in reverse peeling
+order has fewer than $LP$ earlier neighbours, including the core, where $z(V_0)\le LP$. Suppose outside vertices
+with at least $P$ neighbours in the core, and their neighbours in $Y'$, number at most $20P^4$. At other outside
+vertices suppose direct conflicts with $V_0\cup Y'$ cost at most $LP$. For $1\le L\le91$ deleting the set costs
+at most $LP+2\omega+2$.
 \end{lemma}
 \begin{proof}
-Let $Q$ be the union of the sets $Q'\subseteq Y$ in which each vertex has at least $16.08P$ neighbours
-in $Q'\cup X$. The union has this property, so $e(Q,X)\ge(16.08-15.06)P|Q|$. Thus \eqref{eq:inc} gives
-$|V_0|\le P^{7/5}$ for $V_0=X\cup Q$. Peel $Y'=Y\setminus Q$ in an order with fewer than $16.08P$
-neighbours in $V_0$ and the later vertices together. A stalled remainder would enlarge $Q$. For ordinary
-colouring, give $V_0$ and $Y'$ a common separate palette, using Theorem~\ref{thm:ranges} on $V_0$ and
-reverse peeling on $Y'$.
-
-For lists and painting write $s=z(G-X-Y)$ and $M=\ceil{s+LP+2\omega}$. Let $T$ be the remainder vertices
-with at least $P$ neighbours in $V_0$, and let $U=Y'\cap N(T)$. We have $|T|\le |V_0|^2/2$ and
-$|U|\le6.03P|T|$. Mark each global colour, or each round after Lister's marks, as a head independently
-with probability $(LP+\omega)/M$. Require at least $LP$ heads on the first $M$ observations at each
-vertex of $V_0\cup U$, and at most $LP+2\omega$ at each vertex of $T$. In lists the observations are the
-vertex's fixed distinct names. In painting, pad after a stop as in Section~\ref{sec:small}. Each failure
-probability is at most $\exp(-P^{0.8}/80)$ by the binomial bounds with lower-tail denominator $2\mu$ and
-upper-tail denominator $2(\mu+\omega/3)$, where $\mu=LP+\omega$. Fewer than $10P^{19/5}$ tests suffice.
-
-On the successful event serve $V_0$ on heads by Theorem~\ref{thm:ranges}. Give $Y'$ reverse peeling
-priority, restricting $U$ to heads. Each such vertex faces fewer than $16.08P$ blockers. Every earlier
-neighbour of a vertex of $T$ that could cause a conflict is served on heads. Suppress heads at $T$ and,
-off $T$, filter actual conflicts, of which there are fewer than $7.03P$ per vertex. The suffix thus
-receives $s$ usable offers, or $s$ residual names. The union bound against any fixed adversary proves
-the online assertion. Fixed colour bins give the identical list extension. Finally $2\omega+1<0.001P$.
+Ordinary colouring uses separate palettes. For lists and painting let the suffix have price $s$ and set
+$M=\ceil{s+LP+2\omega+1}$. Give each name, or each round after its marks, a common independent head with
+probability $(LP+\omega)/M$. Serve $V_0$ on heads. Greedily serve $Y'$ in reverse peeling order, restricting the
+neighbours of exceptional suffix vertices to heads. On $V_0$ and the restricted greedy vertices test that the
+first $M$ offers contain at least $\ceil{LP}$ heads. At the exceptional suffix vertices test at most
+$LP+2\omega+1$ heads and suppress those heads. Elsewhere discard only actual conflicts. A refusal in the greedy
+order consumes a distinct earlier neighbour. The lower and upper shortfall probabilities are each below
+$\exp(-P^{.8}/200)$ at the intakes used here, and $|V_0|\le P^{7/5}$ in each use. Test only the indicated number
+of offers, padding stopped sequences with independent coins. Against a fixed winning Lister this gives a
+positive-probability extension, a contradiction. For lists use coins per name fixed before choosing colours. The
+same proof permits additional exceptional suffix vertices with polynomially many restricted neighbours.
 \end{proof}
 
 \paragraph{Templates.}
@@ -881,43 +883,58 @@ all states from which the adversary can force a move into the current losing set
 point on the finite state space. Thus all stopped random strategies below may be tested against a fixed
 finite adversary.
 
-\begin{samepage}
-\begin{theorem}[Joint boundary and footprint reserve]\label{thm:joint}
-Let $z\in\{\chl,\chp\}$ and let a $k$-connected induced host $J$ have a failing template at $N>6k$,
-where $k\le12P$. In $J-S$ let $X_0,Y_0$ be disjoint, with $F\setminus S\subseteq X_0\cup Y_0$, and
-assume the hereditary density and exterior neighbour bounds of Lemma~\ref{lem:delete}. Assume that
-\[
- (1+f)(|X_0|+5\cdot10^{11}u|S|+200k^2/P)\le P^{7/5}.
-\]
-Then, for every such $F$ in this host,
-\begin{equation*}\tag{F}\label{eq:fused}
- z(J-F)\ \ge\ N-1.03P-\frac{(x+0.002)PN}{N-3k}-0.002P .
-\end{equation*}
+\begin{theorem}[Two offer rates in a bounded game]\label{thm:joint}
+Suppose a selected host carries a failing list or paint template with connectivity budget $k\le12P$ and input
+$N>6k$. A footprint $F$ is to be removed. Use the enlarged core and peeling order below. If the core costs at
+most $xP$ and each greedy vertex has at most $xP-1$ earlier neighbours including the core, the combined debit,
+in units of a label count $n$, is at most
+\begin{equation}\label{eq:fused}
+ 1.023p+(x+.002)p\,\frac{T}{T-1.02p-.015},
+\end{equation}
+where $P\le pn$, $N=Tn+O(1)$, $T>6k/n+.015$ and $T-2.5k/n-.015>(x+.001)p$. Here and below a unit shift of the
+integer input is allowed. The permitted footprints are the empty set, the two-family history of
+Section~\ref{sec:separate}, and the junction and paths of Section~\ref{sec:assembly}.
 \end{theorem}
-\end{samepage}
 \begin{proof}
-In $J-S$ add to $X_0$ every vertex with more than $1.01P$ neighbours in $S$ or more than $0.01P$ bans.
-By \eqref{eq:inc} and \eqref{eq:budget} at most the two indicated extra terms are needed. Remove these
-vertices from $Y_0$. Build $V_0$ and peel $Y'$ as in Lemma~\ref{lem:delete}. Now $|V_0|\le P^{7/5}$.
-Each free vertex loses at most $3k$ opportunities to the original priorities and bans, and each outside
-$V_0$ loses at most $1.02P$. The suffix after this enlargement is an induced subgraph of $J-F$.
+The boundary vertices with many bans need the highest service rate. Their neighbours are the only vertices at
+which spending that rate could harm the residual game. Include both layers in the bounded set before choosing a
+single strategy for its induced graph.
 
-If $N-3k\le LP+\omega$, the right side of \eqref{eq:fused} is negative. Otherwise use head probability
-$(LP+\omega)/(N-3k)$. On $V_0$ and the vertices of $Y'$ adjacent to a suffix vertex with at least $P$
-neighbours in $V_0$, test at least $LP$ heads on the first $N-3k$ eligible, unbarred observations. In a
-list choose these names after excluding banned and prescribed conflicts, before the coins are drawn.
-Online eligibility is predictable. At each of the exceptional suffix vertices test an upper bound of
-$(LP+\omega)N/(N-3k)+\omega$ heads on the first $N$ marks or names. There are fewer than $20P^4$ tests
-by the pair count and the $6.03P$ neighbour bound. Each mean is at most $2(LP+\omega)$ since $N>6k$, and
-each failure probability is at most $\exp(-P^{0.8}/200)$. The union bound leaves a successful outcome.
+Order the free ban counts $b_i$ decreasingly and pad by zeros. Some $0\le j<k$ has $s+j+b_{j+1}\le5k/2$,
+$s=|S|$, by the prefix averaging argument of Proposition~\ref{prop:prefix}. Serve $A=S\cup U_j$, with the first
+$j$ free vertices greedy after $S$. Every such vertex succeeds since $N>6k$. Let $B$ consist of the remaining
+vertices with more than $1.01P$ neighbours in $A$ or more than $.01P$ bans. Add $B$ and the extra layer $E$ of
+vertices outside $A\cup B$ with more than $1.01P$ neighbours in $A\cup B$ to the bounded footprint. By
+\eqref{eq:inc},
+\[
+ |B|\le f_{.01}|A|+200k^2/P,\qquad |E|\le f_{.01}(|A|+|B|).
+\]
+Remove these vertices from the sparse part, then peel. Write $V_0,Y',Z$ for the enlarged core, its greedy
+remainder and the suffix; $Z$ is contained in $J-F$.
 
-Serve the original priorities first. Serve $V_0$ on eligible heads, then the greedy vertices, with the
-neighbours of exceptional suffix vertices restricted to heads. At other suffix vertices there are fewer
-than $7.03P$ new blockers in addition to the old losses. At an exceptional suffix vertex suppress all
-heads, in addition to the at most $1.02P$ old losses. If the asserted lower bound failed, these
-calculations, $\omega/P<10^{-8}$ and the integer allowance in \eqref{eq:fused} would leave enough offers
-to serve the entire suffix. This would extend the failing template. The argument applies after fixing
-any particular $F$ and supplies the same failing host for all later choices of $F$.
+Feed \emph{all} eligible observations on $B$ to the strategy on $V_0$. Each vertex there has at least $N-5k/2$
+such observations. On $V_0-B$ feed only common heads on eligible observations, with probability
+$(xP+\omega)/(N-1.02P)$, rounding the denominator down. Each vertex loses at most $1.02P$ observations to $A$
+and its own bans. Use one strategy on the marked subset of $V_0$, so edges from $B$ to $V_0-B$ are respected.
+For lists restrict the lists in the same way.
+
+Exceptional suffix vertices have at least $P$ neighbours in $V_0$, or belong to the off-path exceptions of a
+piece. Restrict their neighbours in $Y'$ to eligible heads; other greedy vertices can use all eligible marks. In
+this order every refusal due to the core or to a greedy predecessor charges one of the $xP-1$ neighbours. An
+exceptional suffix vertex suppresses all heads. Its other conflicts are with $A\cup B$ and its own bans, jointly
+at most $1.02P$ because it lies outside $B\cup E$. Other suffix vertices have fewer than $P$ neighbours in $V_0$
+and at most $6.03P$ in the sparse history, or $3.015P$ in a piece. Together with the first-layer loss these fit
+\eqref{eq:fused}, since $x\ge9$ on the history and on the piece when this two-rate option is used. For an empty
+footprint the sparse loss vanishes.
+
+Test the first $\floor{N-1.02P}$ eligible offers on the core outside $B$ and on the restricted greedy vertices.
+At exceptional suffix vertices test all $N$ offers for the upper head count. Their means are at most
+$2(xP+\omega)+2$ under the intake hypotheses used here. Revealing a coin after the marks and the firings
+preserves the binomial tails on a predictable subsequence. There are polynomially many tests by \eqref{eq:inc},
+the pair count and the off-path bounds below. Their failure probabilities are below $\exp(-P^{.8}/400)$ at the
+stated sizes. The suffix loses at most $1.02P+(xP+\omega)N/\floor{N-1.02P}+\omega+2$ offers. As
+$\omega/P<10^{-8}$, the rounding and the unit intake shift fit \eqref{eq:fused}. An extension on the suffix
+would now extend the original template.
 \end{proof}
 
 \subsection{The cost of a small set}
@@ -932,7 +949,8 @@ rounding. Use the minimum of
  2P(1+\log(y/(2P)))\ \ (y>2P).
 \end{equation}
 In ordinary colouring also include $(y+3P)/4$, and in list colouring include
-$\max((y+3P)/4,(5y+3P)/12)$. The latter follows from BKT and the Noel--West--Wu--Zhu inequality $\chl\le\max(\chi,\ceil{(|G|+\chi-1)/3})$ \cite[Theorem 1.3]{NWWZ}.
+$\max((y+3P)/4,(5y+3P)/12)$. The latter follows from BKT and the Noel--West--Wu--Zhu inequality
+$\chl\le\max(\chi,\ceil{(|G|+\chi-1)/3})$ \cite[Theorem 1.3]{NWWZ}.
 
 For the second bound in \eqref{eq:private}, a maximal matching in the complement leaves a clique of
 order less than $P$, giving a partition into pairs and singletons. For the third bound remove
@@ -962,39 +980,119 @@ Ordinary colouring uses disjoint palettes. For rational computations we may repl
 four upper tangents at $y/P=4,8,16,32$ and use the smallest of the four. Each tangent dominates $y$ when
 $0\le y\le2P$.
 
-\subsection{A bounded graph with a given degeneracy order}\label{sec:cap}
-A bounded junction may contain many more vertices than terminals. Its smallest dense witness,
-however, comes with an upper bound on degeneracy. One thinning step can exploit that upper bound
-even if the final greedy order has to be served online.
+\paragraph{Sharper prices for deletion.}
+Write $c=\min(y,(y+3P)/4)$ and include the following candidates in $Q_z(y,P)$, each with the fixed integer
+allowance above. Smaller colour classes and order on the remaining core make different estimates effective at
+different values of $y/P$.
 
-Suppose $|A|\le P^{7/5}$, $K_P\not\preceq A$, and a given order has at most $DP$ predecessors
-adjacent to each vertex. For the values $D\ge2$ used below put
-\begin{align}
- K_{\rm off}(D)&=1.001\{(1001/999)\,2\log(D/2)+2.006\}+.003,\nonumber\\
- K_{\rm P}(D)&=\min_m\,1.001\bigl(\sqrt{(1001/999)\,2\log m}
-                    +\sqrt{D/m+.006}\bigr)^2+.003, \label{eq:cap}\\
- &\hspace{2em}m\in\{40,50,64,80,100,125,160\}.\nonumber
-\end{align}
-These are sufficient prices per $P$ for offline colouring (including lists) and painting,
-respectively. For one capped fractional stage of rank $2P$ and target $\rho$, take
-$\ceil{(1001/999)2P\log(1/\rho)}$ exposures. Apply \eqref{eq:cumulative} to each fixed
-predecessor set. With positive probability none contains more than $(\rho D+.005)P$ permanent
-graduates, since each failure probability is at most $\exp[-.005P(2P)/(3\cdot10^6P^{7/5})]$.
-A graduate can then be greedily served on $(\rho D+.006)P$ eligible offers. Each refusal consumes
-a different earlier neighbour that ever graduated, regardless of its time of graduation.
+\emph{Ordinary.} For $6P\le y\le90P$ include
+\[
+\frac{9P}{4}+
+ \sum_{j=5}^{47}\frac{\max(0,\min(2P,y-2(j-2)P))}{j}.
+\]
+Indeed the Kawarabayashi--Song bound \cite[Theorem 1.6]{KS} is $n\le(2\alpha-2)h$ for $\alpha\ge3$. To see
+$n\le3h$ at $\alpha\le2$, observe that in a connected nonclique an induced three-vertex path dominates (a
+nonneighbour of the whole path makes an independent triple with its ends), so remove it and combine its
+contracted branch with a model in the remainder. A disconnected case has at most two clique components. Thus
+order above $2(j-2)P$ forces a stable $j$-set when $j\ge5$. Remove one such set at a time and give it one
+colour. At $6P$ or below use BKT. To account for crossing a strip endpoint, extend the strip potential to the
+left with slope $1/4$, agreeing with $(y+3P)/4$. When $j$ vertices are removed from a strip of slope $1/j$, all
+crossed lower strips have slope at least $1/j$. The potential drops by at least one at each removal. Also
+include $11P/4+2P\log(y/(8P))$ for $y>8P$. After $\lceil2P\log(y/(8P))\rceil$ fractional offers, the expected
+residual order is at most $8P$. Choose such an outcome and use BKT for the $11P/4$ finish.
 
-Offline use $\rho=2/D$ and bin list names in proportion to the two quotas. When $D=2$ omit
-the thinning stage. Online take $\rho=1/m$ and give a round an independent early or late label.
-Graduation counts early labels only. Conditional on an early label the same exponential estimate
-applies, with the capital frozen on late rounds. If the two quotas are $aP,bP$ before rounding,
-choose early probability $p_e=\sqrt a/(\sqrt a+\sqrt b)$. At a vertex allow
-$1.001aP/p_e$ marks for its early quota and $1.001bP/(1-p_e)$ subsequent marks for its late one.
-On predictable mark indices, pad after stopping by independent labels. The binomial shortfalls at
-at most $2P^{7/5}$ such windows and the predecessor exceptions have total probability less than one.
-The online quotas are at least $.018P$. The nonzero offline quotas used below exceed $.1P$ (for a smaller early quota one may
-use the degeneracy order directly at this price). Ceilings fit in the $.003P$ allowance.
-This gives \eqref{eq:cap}. For the parenthetical case $2\le D\le2e^{.05}$, also
-$D-2-2\log(D/2)<.003$, so the direct greedy price fits.
+\emph{List.} For $y>24P/5$, include
+\[
+P\left[(1+\delta)\left(2J\log\frac{y}{24P/5}+\frac94\right)+0.0001\right].
+\]
+Bin the names into early and completion lists. On each early name offer the relevant uncoloured vertices a
+fractional draw. The conditional service probability at each eligible offer is $1/(2P)$ or, using blocks,
+$1/((1+\delta)2P)$. The early log quota in the two-bin price makes expected residual order at most $24P/5$.
+Choose an outcome whose residual order is at most its floor. Now BKT and the Noel--West--Wu--Zhu bound
+\cite{NWWZ} $\chi_\ell\le\max(\chi,\lceil(n+\chi-1)/3\rceil)$ give at most $9P/4+1$ completion colours per list.
+Indeed at $n=24P/5$ the two linear prices are $1.95P$ and $2.25P$. The $0.0001P$ slack permits adding $10^{-5}P$
+to an arbitrarily short early quota near the cutoff and covers both bin ceilings. Binomial shortfalls then have
+total probability below one. Once successful names are fixed the expected-order argument is conditional on that
+fixed choice, so the good events do not need independent coupling. This is a uniform list-colouring theorem on
+the set and may be used in protected erasure and prefix extraction too.
+
+\emph{Paint.} For each integer $3\le m\le32$ include
+\[
+\max\left(c+\frac{y-c}{m},\;
+       \frac{m^2-3m+4}{m^2-m+2}\,y\right).
+\]
+Start with a fixed proper colouring using $k\le c$ classes. Split a class of size $s$ into $\lceil
+s/m\rceil\le1+(s-1)/m$ classes, so the number is at most $c+(y-c)/m$. Split further if necessary to meet the
+ceiling of the second term. On these parts take the complete multipartite supergraph. If its maximum part size
+is exactly $m'$, the order criterion of Chang--Chen--Guo--Huang \cite{CCGH} gives paintability with its number
+of parts whenever that number is at least $(m'^2-3m'+4)y/(m'^2-m'+2)$. The ratio is nondecreasing for integer
+$m'\ge2$. When $m'=1$ the graph is a clique. Thus our bound for $m$ covers the actual $m'\le m$, with one
+ceiling. Crucially the partition is fixed before Lister plays. The minor exclusion is used to obtain the initial
+colouring of the original graph. The order criterion applies directly to its complete multipartite supergraph.
+Each new price increases with $y$. At $6P$ the strip sum agrees with BKT; at $8P$ the logarithmic price starts
+at $11P/4$; at $24P/5$ the two-bin price starts above the old list minimum. Thus the running minimum is
+nondecreasing, as required for the integral below. The homogeneous versions are also nondecreasing in $P$ at
+fixed $y$: in each ordinary strip the intercept is nonnegative, and the logarithmic candidates are used only
+above their cutoff. For the list logarithm the derivative at the cutoff is positive since $9/4>2J$.
+
+\subsection{Handing the last record to a degeneracy order}\label{sec:cap}
+Suppose a given order has at most $DP$ adjacent predecessors per vertex. For each $x=(19/20)^j$, $1\le j\le200$,
+keep the certified record targets strictly above $x$ and end with a thinning stage at $x$ itself. The last
+target needs \eqref{eq:cumulative} only. At the greedy handoff test every fixed predecessor set. With the
+exceptional probability bounded by \eqref{eq:cumulative}, it has at most $(Dx+\epsilon/2)P$ permanent graduates.
+A greedy suffix vertex on a refused offer can charge a distinct adjacent predecessor that ever graduated. Thus
+its quota is at most $bP=(Dx+\epsilon)P$. Order all marked late vertices by the given order when serving them.
+The predecessor that blocks a refusal is painted that round, regardless of which vertex graduated first.
+
+Let $\bar r_i=r_i/P$ and $A_i$ be this prefix's log gaps. For ordinary or list colouring put $a=J\sum\bar
+r_iA_i$. For painting in the early rounds, set the final drop to $\bar r_{\rm last}$, pool adjoining $A_i/(\bar
+r_i-\bar r_{i+1})$ violations as in Section~\ref{sec:small}, and use the actual outward speeds. Its cost $a_{\rm
+on}$ is $J\sum_i(\bar r_i-\bar r_{i+1})g_i\sum_i A_i/g_i$. Sufficient prices per $P$ are
+\[
+\begin{array}{ll}
+ C:&a+b+\epsilon,\\
+ L:&(1+\delta)(a+b)+\epsilon,\\
+ \mathrm{Paint}:&(1+\delta)(\sqrt{a_{\rm on}}+\sqrt b)^2+\epsilon .
+ \end{array} \tag{D}\label{eq:cap}
+\]
+Take the minimum over handoffs, the original small-order price plus $\epsilon$ and greedy $D+\epsilon$. It
+suffices to prove any improving handoff at price below $24P$, since the direct small-order price is always
+available. Thus in such a handoff both early and late quotas have bounded coefficients, for every $D\ge0$. In
+absolute units the early cost is proportional to $P$ and the late cost is $xD_{\rm abs}+\epsilon P$, where
+$D_{\rm abs}$ bounds the number of predecessors. Consequently all the candidates in \eqref{eq:cap}, including
+the square-root expression, are increasing in $P$ at fixed $D_{\rm abs}$.
+
+Offline use successive bins, fixing the list name partition before experiments. Online draw early versus late
+after seeing the marks with early probability $\sqrt{a_{\rm on}}/(\sqrt{a_{\rm on}}+\sqrt b)$. On an early round
+perform the nested experiment on early marks. On a late round use the greedy suffix. For a fixed vertex each of
+its two consecutive windows of marks has a predictable start. Pad after completion or a stop with independent
+coin flips. With the $1+\delta$ factor, the probability of an insufficient number of its required labels is
+exponentially small in the quota. Conditional on an early label, \eqref{eq:cumulative} applies to the early
+experiment, with capital frozen on late rounds. For the finite handoff list the final target exceeds $1/30000$
+and each positive last log gap exceeds $10^{-7}$. The earlier finite stage gaps exceed $\log(1.001)$. The ranks
+used here are at least $2(h/q)P$ and $q x_{\rm stage}\le0.34$, so for any certified target above $1/30000$ these
+ranks exceed $10^{-4}P$. For example $2h/q\ge2/\sqrt q>0.019$ when $q<10200$. All nonzero early quotas exceed
+$10^{-11}P$ and the greedy quota is at least $\epsilon P$. Their shortfall bounds, with at most $3u+2$ ceiling
+errors per vertex, and the predecessor exception sum are less than $1/2$. A losing instance must then force an
+illegal early record with the probability used in Section~\ref{sec:small}. This proves \eqref{eq:cap} against
+adaptive marks.
+\emph{Simultaneous late-first service at bounded maximum degree.} Suppose instead that $\Delta\le DP$, with
+$2\le D\le200$. At $D=2$ use greedy. Set $x=2/D$. On every round greedily paint marked graduates first, then
+offer the remaining early vertices with \emph{no painted late neighbour} to one rank-$2P$ fractional block.
+Early vertices count only these eligible offers toward their quota. The eligible set is known before drawing the
+block, so the proof of \eqref{eq:cumulative} still applies. Test the entire fixed neighbourhood of every vertex
+against its graduate record. Outside the exceptions each has at most $(xD+\epsilon/2)P$ ever-graduated
+neighbours. An early interruption and a late greedy refusal at the same vertex are both charged to a neighbour
+painted on that round. These charges are distinct across its whole lifetime. Consequently its total number of
+marks is at most the early eligible quota plus $(xD+\epsilon)P$, including a final successful offer. The
+resulting upper price is
+\[
+2J\log(D/2)+2+2\epsilon .
+\]
+For $D=35,68$ it gives $7.724517$ and $9.052863$ respectively. A degeneracy order bounds only earlier
+neighbours, whereas a late winner on an early interruption may be later in the order. For example the centre of
+a star can have arbitrarily many such later neighbours. These maximum-degree prices have therefore not been
+inserted in the degeneracy estimate.
 
 \subsection{Extracting connectivity for lists and painting}
 Any failing template at $N\ge4k$ leads to a $k$-connected induced subgraph carrying a failing
@@ -1075,7 +1173,8 @@ the table, $N\ge Ak+\ell+2$ guarantees a $(k+1)$-connected induced subgraph of c
 Use the ordinary minimal-template argument of Nguyen \cite{Ng}. An admissible prescription $f$ colours a
 set $S$ properly from $[N]$ and forbids sets $F_v\subseteq[N]$ of size at most $k$ at free vertices,
 with $k|S|+\sum |F_v|<2k^2$. Choose an induced $H$ of smallest order admitting a nonextendible
-prescription, then maximise $s=|S|$. The empty prescription fails on $G$. More generally the same minimum may be taken in any graph carrying a failing ordinary prescription at this input. Each $|F_v|$ is strictly less
+prescription, then maximise $s=|S|$. The empty prescription fails on $G$. More generally the same minimum may be
+taken in any graph carrying a failing ordinary prescription at this input. Each $|F_v|$ is strictly less
 than $k$. In case of equality, prescribing at $v$ a name outside $F_v$ and the prescribed names costs no
 more and is possible since $s\le2k-2$, $N\ge3k-1$. A prescribed vertex has more than $k$ free
 neighbours, since otherwise one could delete it and forbid its colour at those neighbours. A free vertex
@@ -1094,7 +1193,7 @@ $w$ reserve colours $Q$ uniformly outside the prescribed names. The proportion o
 eligible names is at most $1/y$. Hoeffding's inequality gives probability at most $e^{-w/5000}$ that a
 given forbidden set meets $Q$ in more than $(1/y+0.01)w$ names. Fewer than $2k^2$ sets need testing, so
 a successful $Q$ exists. In the $25/4$ column we can strengthen this bound to $2w/7$ because the
-eligible proportion is at most $4/17$, with $4/17+0.01<2/7$. At $A=8$ we shall use the weaker bound
+eligible proportion is at most $4/17$, with $4/17+0.01<2/7$. At $A=8$ we use the weaker bound
 $w/3$.
 
 Suppose $\chi(H-S)\le N-w-b$. Choose a uniform $b$-set of secondary names outside $Q$ and the
@@ -1142,80 +1241,32 @@ nonextendible $H$, then use $t=h(H)$ even when $G$ has a larger clique minor. Th
 $k=4h(G)$ has leading intake $28.25h(G)$ and leading loss $11h(G)/4$.
 
 \subsection{Carrying a prescription across erased vertices}\label{sec:transfer}
-Re-extracting connectivity after erasure loses the prescribed boundary of the original piece.
-Two extensions of a template let us keep that boundary. Which extension is cheaper depends on
-whether the ownership choice is free to reserve the prescribed vertices.
+An overlap can contain some, but not all, members of a prescribed colour class. The remaining members must still
+be recognisable when the colouring is lifted.
 
-Write $M$ for the integer input of a failing $k$-template. If an arbitrary set $U$ is erased
-and $M>|U|+3k+1$, the remaining graph has a failing template at $M-|U|$. Keep the priorities
-outside $U$ and all their original free-vertex ban budgets. Indeed, an extension on the rest would
-give an extension on the whole graph. Honour all old priorities first, then serve free vertices of
-$U$ greedily, with fewer than $|U|+3k$ obstructions at each. At any free suffix vertex filter losses
-to $U$ against the $|U|$ allowance. Pass the remaining old bans and priority firings to the suffix
-even on a round on which some free marks were suppressed. For lists one deletes the conflicting
-names from the affected lists. This proves the assertion against arbitrary priorities.
-
-Suppose now that $U$ contains no original priority and $|U|\le2bP\le90P$. Let $q_0P+3$ suffice
-for colouring $U$. For $M>6k$ use a common head reserve of probability
-$(q_0P+\omega+3)/(M-3k)$ when this is below one. At each vertex of $U$ require enough heads on
-the first $M-3k$ eligible observations, after accounting for original bans and priority firings.
-At free suffix vertices with at least $P$ neighbours in $U$, bound heads on the first $M$ marks.
-These observations are predictable, and the pair count after \eqref{eq:inc} bounds the number of
-exceptional vertices. The two binomial tails are each at most $\exp(-P^{.8}/400)$ since
-$q_0\le90$ and $M/(M-3k)<2$.
-
-In particular the logarithmic small-set strategy can be run on the same probability space as the
-head tests. Against the fixed adversary its expected number of graduates is at most $2P$, also
-after filtering to eligible heads (pad or stop observations as above). By Markov's inequality and
-integrality,
-\[
- \begin{aligned}
- \Prob(\text{\# graduates}\le2P)&\ge 1/(2P+1),\\
- \Prob(\text{some head test fails})&\le
- \left(2bP+\binom{2bP}{2}\right)e^{-P^{.8}/400}\ll 1/(2P+1).
- \end{aligned}
-\]
-Write $A$ for the event of at most $2P$ graduates and $B$ for success of all head tests. Thus
-$\Prob(A\cap B)\ge\Prob(A)-\Prob(B^c)>0$. A deterministic winning strategy at the chosen price
-requires only the head tests.
-
-Serve $U$ on its eligible heads. Filter actual conflicts off the exceptional suffix, at a cost below
-$P$ there, and suppress heads at its exceptional vertices. On the intakes used below the larger loss
-is at most $(q_0P+\omega+3)M/(M-3k)+\omega+1$. Preserve the old priorities and the original free
-ban budgets on the remainder. If all residual templates at the reduced input could be served, their
-strategies, with the old oracle's firings communicated every round, would extend the failing template.
-For a fixed bad assignment or adversary the argument draws the current coins after each move.
-
-The list price for protected erasure admits a further improvement. For $|U|\le yP$, $6\le y\le90$,
-take $\rho=4.8/y$ in one capped fractional stage. By \eqref{eq:cumulative} the entire graduate
-set has size at most $4.81P$ except with probability at most $e^{-.01P\theta}$. On this set BKT
-and Noel--West--Wu--Zhu give a list number at most
-$\max\{(4.81+3)/4,(5\cdot4.81+3)/12\}P+2<2.26P$. Bin the names before thinning, then complete
-any successful first stage on the cleanup names. Both quotas exceed $.1P$. In normalised units
-this gives the additional choice
-\[
- Q^+_\ell(y)=1.001\bigl\{(1001/999)\,2\log(y/4.8)+2.26\bigr\}+.002 .
-\]
-
-\paragraph{Testing density on the failing leaf.}
-Bare chromatic number may drop below the density intake upon extracting connectivity. The same
-connected leaf still carries its original failure. If it has no dense set, the part responsible for
-that failure has bounded order and degeneracy, giving a second test for the junction.
-
-Seek density $\mu=5.15j/.9965$ in this leaf at $M$ offers. Under its absence, repeatedly remove a
-free vertex whose current degree plus ban budget is less than $M$. Keep the priorities. Reverse
-peeling would extend any successful residual strategy by greedy priority, so the remaining $D$
-still fails and has a free vertex. Summing the stopping inequalities and using \eqref{eq:budget} gives
-\[
- (M-2\mu)|D|\le(M-k)|S|+2k^2\le2kM.
-\]
-If $k=tn$ and $M-2\mu>.03n$ at the fixed intakes below, then $|D|\le P^{7/5}$.
-Indeed $t\le12$ and $2\mu/n=\mathcal J(t-1+1/n)<125$ give
-$2tM/(M-2\mu)<24(1+125/.03)<10^6$. Every induced subgraph has density below $\mu$.
-Thus $D-S$ has degeneracy below $2\mu$. Each free vertex retains at least $M-3k$ eligible offers
-after its old priorities and bans. Equation~\eqref{eq:cap} would extend the residual template if
-$M>3k+P K_z(2\mu/P)+2$, with $K_{\rm off}$ used for ordinary or list templates. This contradiction
-forces the desired dense set in the selected leaf, where subsequent deletion will take place.
+\begin{lemma}\label{lem:unit}
+Let an ordinary $k$-template fail on a palette of $M>|U|+4k+1$ colours. On deleting any $U$ a $k$-template fails
+with $M-|U|$ colours.
+\end{lemma}
+\begin{proof}
+Colour $U-S$ greedily with distinct names avoiding all prescribed names and each vertex's own forbidden names.
+Include these names and $f(U\cap S)$ in a set $D$ of exactly $|U|$ names, padding from outside $f(S)$. For each
+surviving prescribed class whose name lies in $D$, choose its own temporary name outside $D\cup f(S)$. There is
+room for these choices since $|S|<2k$. Rename those prescribed classes, remove $D$ from the palette, and
+intersect the free ban sets with the remaining palette. The prescription is proper and its weight cannot
+increase. Given an extension, restore the names of the renamed prescribed vertices. No free vertex in the suffix
+uses a name in $D$, the old prescription was proper, and the greedy colours on $U-S$ avoided all old prescribed
+names. This would extend the original template.
+\end{proof}
+For lists and painting the same unit price holds at $M>|U|+3k+1$. Give the priorities in $U$ and the other
+deleted vertices their prescribed or greedy serves before responding on the remainder, blocking at most $|U|$
+observations there. In lists choose the free names on $U$ distinct and outside all old priority names, obeying
+their bans. Residual lists omit conflicts with $U$, and the surviving priorities keep their prescribed names.
+Online filter the marks at each surviving free vertex whenever a deleted neighbour fires or is painted. Keep
+surviving priority firings under the oracle, and filter greedy service in $U$ against those firings and the old
+bans. Each deleted free vertex loses at most $|U|-1+3k$ rounds. The original bans at the surviving free vertices
+can be passed through only on unfiltered observations. A winning response on the remainder at $M-|U|$ would
+therefore win the original finite game. This is a transfer of failure through an arbitrary erased set.
 
 \subsection{One ordinary palette for stars and a routed set}\label{sec:stars}
 The secondary colours in ordinary boundary repair can do more than recolour the conflicting leaves.
@@ -1249,9 +1300,9 @@ is therefore at most $k(2k-s)/(N-w-\max(s,L))$. If this is at most
 $w(.99-k/(N-s))$, some outcome allows every offender its own allowed reserve name. This contradicts
 failure, giving the desired lower bound on $\chi(H-F)$. The failing leaf was chosen before $F$.
 
-Hereafter measure all sizes in units of the parent label count $n$. For an intake $T$ and a given
+We now measure all sizes in units of the parent label count $n$. For an intake $T$ and a given
 type of footprint, let $L(h)$ be an upper bound on the quotient price when $s\le h$.
-Set $T'=T-.004$ and partition $[0,2k]$ into eight closed intervals $[l,h]$ of length $k/4$.
+Set $T'=T-.004$ and partition $[0,2k]$ into 96 closed intervals $[l,h]$ of length $k/48$.
 For each interval put
 \[
  L=L(h),\quad a=.99-k/(T'-h),\quad D=T'-\max(h,L)-.001,\quad C=k(2k-l)/a .
@@ -1260,14 +1311,14 @@ When $a,D,D^2-4C$ are positive, take
 \[
  w=\frac{2C}{D+\floor{10^8\sqrt{D^2-4C}}/10^8}+.001 .
 \]
-Require $w(D-w)>C$ and $T'-h-w>L+.001$ on all eight intervals. Then
+Require $w(D-w)>C$ and $T'-h-w>L+.001$ on all 96 intervals. Then
 \begin{equation}\label{eq:delta}
  \Delta(k,p,T;F)=\max_{[l,h]}(L+w+.002)
 \end{equation}
 bounds the combined loss per $n$. Here $p$ is the excluded order per $n$ used in $L$.
 Indeed the tests use the worst numerator and denominators on each interval. Taking integer
 ceilings of the palettes and selecting a failing leaf at one less than integral input fits the
-displayed allowances. At any higher input the same absolute reserves suffice. The three quotient
+displayed allowances. At any higher input the same absolute reserves suffice. The quotient
 prices for \eqref{eq:delta} will follow from the order and degeneracy estimates for the actual
 footprints in Sections~\ref{sec:separate} and~\ref{sec:assembly}.
 
@@ -1345,7 +1396,8 @@ neighbours on at least $1.005P$ distinct paths other than their own, if any.
 Independently select paths with probability $999/1000$ and contract the selected ones. A vertex on a
 path is retained as a singleton with probability at least $1/1000$. Conditional on retention, among
 $a\ge1.005P$ neighbouring paths the probability of having fewer than $1.002P$ selected is at most
-$(a/1000)/(a-1.002P)<1/2$ by Markov's inequality. For a vertex off the paths, retention is automatic and the same bound applies. By
+$(a/1000)/(a-1.002P)<1/2$ by Markov's inequality. For a vertex off the paths, retention is automatic and the
+same bound applies. By
 \eqref{eq:inc} the number of retained singletons with this many neighbours among the representatives is
 at most $f_{0.002} b$. Taking expectations proves the claim since $2000 f_{0.002}<3\cdot10^{16}u$.
 \end{proof}
@@ -1425,10 +1477,11 @@ its gate path it can only be the first charged vertex after $c_i$. Collecting at
 the second line.
 
 \subsection{The lexicographic construction and its deletion cost}
-Let $p=P$ and let $q$ be the desired number of pieces, an odd integer at most $91$ in the application.
+Let $p=P$ and let $q$ be the desired number of pieces, an integer at most $91$ in the application.
 Divide the $p$ labels into $g=\ceil{10002\sqrt u}$ balanced nonempty groups. Schedule
 each group and each union of two groups once. All pairs of labels are covered and no scheduled set has
-size greater than $s_P$, since $P/(5000\sqrt u)-2P/(10002\sqrt u)>3$. Let $N_0$ be the actual number of rounds, at most $10^8u$. A partial
+size greater than $s_P$, since $P/(5000\sqrt u)-2P/(10002\sqrt u)>3$. Let $N_0$ be the actual number of rounds,
+at most $10^8u$. A partial
 construction, called a slot, has $p$ disjoint labelled branches ending at distinct tips $W$ in a
 $2p$-connected induced carrier $J$. Its saved vertex set $F$ contains all its branches and meets $J$
 just at its tips. Initially the tips are singletons in the carrier. Each round adds the adjacencies for
@@ -1446,19 +1499,23 @@ Disjointness holds across labels and no old branch is met except at its tip. Sav
 V(\mathcal P)$. This includes the entire district and meets $C$ precisely at the new tips. Carrier $C$
 can now serve in the next round. Finishing a slot gives a $K_p$ minor.
 
-At each step freeze all live slots with their pending first systems. Delete their active union and
-extract a $2p$-connected probe $C$ from the complement. For protected ownership, include the
-priority sets of the live carriers in this search deletion. This removes at most $4P$ extra vertices
-per slot, only while finding the probe. Augmentation takes place in the original ambient. If the probe meets any current carrier in at least $p$
-vertices, choose the earliest such carrier, discard the younger slots, and finish its round using all of
-$C$. The older carrier is still available because only the earlier slots and its own old branch
-interiors were forbidden at its birth. Otherwise append all of $C$ as a new slot (at the final append no
-pending paths are necessary). Every pair of current carriers meets in fewer than $p$ vertices. Encode
-the completed round counts in base $N_0+1$, giving a live position after $i$ rounds digit $i+1$ and each
-empty position digit zero. An advance increases one digit and clears the later ones. An append replaces
-a zero by one. Hence a slot finishes or $q$ carriers are reached. The state count is bounded by
-$(N_0+1)^q$. Only the active state is stored, with at most $qN_0$ districts. With an excluded $K_p$ only
-the second outcome is possible.
+Freeze all live slots with their pending first systems. Delete the active union and find a $2p$-connected probe
+$C$ in the complement. For each live carrier, consider paths from $C$ to its surviving vertices in the graph
+with the older histories and its own pending history removed. If there are $p$ disjoint such paths, advance the
+earliest eligible slot and discard all younger slots. Otherwise append the probe as a new carrier.
+
+Here is the cut argument for this stronger advance rule. In the augmentation network the $p$ saved paths must be
+cut. A cut of capacity below $2p$ cannot also cut the gate supply of $p$. The $p$ probe paths avoid the saved
+paths. Cutting all of them would cost another $p$ vertices. On a surviving path reach the old carrier, then
+continue inside it after deleting the cut vertices and starts whose supply arcs were cut. Fewer than $2p$
+vertices were deleted, so some district target is reachable. Truncate from the last available start to the first
+target (or truncate first at a target reached earlier). The resulting path bypasses the cut. The minimum-cost
+augmentation and the gate exceptions apply as before. Each new history meets the probe only at its tips.
+
+A live slot after $i$ completed rounds has digit $i+1$ in base $N_0+1$, with empty slots represented by zero.
+Advancing increases one digit and clears younger slots; appending fills the first empty slot. Completion
+supplies $K_P$. In its absence this finite procedure reaches $q$ carriers, for any chosen $q\le91$. There are at
+most $qN_0$ active districts, independently of the number of states visited.
 
 \paragraph{The active union.}
 Concatenate the active rounds by slot and time and trim the start from each first or mixed path. The
@@ -1473,38 +1530,45 @@ vertices, and $q(3N_0+1)P$ paths. Including the live priority sets for the prote
  \qquad N_0\le10^8u .
 \end{equation}
 Put the remaining active vertices in $Y$, assigning each its first entry phase (first system or mixed
-augmentation). Within one phase their hereditary density is at most $1.5P$ by the interval counts. For
-cross-phase edges charge at the later endpoint. It was available to the earlier system when chosen. A
-vertex outside an earlier first system has at most three neighbours per path. On an earlier mixed path
-count only then newly charged vertices. A later vertex outside that system and $C$ again has at most
-three per path. If it was an unused member of $C$, \eqref{eq:mixed} gives zero after removing the
-exceptions. Used members of $C$ are ends. A vertex on a path of the same family cannot belong to a
-strictly earlier path in that family when it enters. Consequently fewer than $1.005P$ earlier paths in
-each family contribute at a later vertex. The resulting hereditary density is at most
-$(1.5+6\cdot1.005)P=7.53P$. A vertex off the saved set and $X$ has at most $6.03P$ neighbours in $Y$ by
-the same argument in both families. Lemma~\ref{lem:delete} bounds the loss from deleting the entire
-active union by $xP$. Including extra vertices in $X$ strengthens the lower bound on the complement.
+augmentation). Within a phase order newly charged vertices by the left endpoint of their potential interval,
+breaking ties consistently. On each final path the graph arcs have equal endpoint potentials and used vertex
+arcs have nonnegative rise; a charged vertex has rise at least one. This follows by taking a feasible residual
+potential for the final minimum-cost flow. Intervals of adjacent internal vertices meet. A current path
+therefore contributes at most two earlier neighbours at a given left endpoint. An older path contributes at most
+three charged neighbours by shortcutting. At an unused carrier vertex the second part of \eqref{eq:mixed}
+removes the possible first charged exceptions. All original ends lie in $X$. On its own path the only possible
+charged neighbours of a vertex are its consecutive charged neighbours, by shortcutting. Thus the same bound on
+the number of incident paths covers both older and current paths in one family.
 
-\paragraph{Erasing the overlaps.}
-At the last append give each contested vertex fraction $1/b$ in each of its $b$ carriers. A carrier
-loses at most $\sum_{j\ne i}|J_i\cap J_j|/2$, since $1-1/b\le(b-1)/2$. Make a bipartite network from
-contested vertices, of unit supply, to their carriers, imposing at each carrier the floor of its
-fractional total as an integer lower demand. The fractional assignment is feasible, so flow integrality
-gives feasible ownership by whole vertices. Each carrier loses at most $\ceil{(q-1)(p-1)/2}\le(q-1)P/2$
-vertices. Charging this loss by \eqref{eq:private} leaves disjoint induced carriers. Their connectivity
-must be extracted anew after erasure. Each probe was built after a single active-union deletion and a
-single extraction at $2P$. Deleting its $P$ tips costs at most another $P$ before finding its district.
-These are the only costs that depend on the construction, regardless of its duration.
+In one family there are at most $3.015P+2$ earlier neighbours per vertex, since fewer than $1.005P$ paths apart
+from its own can contribute. In the union the bound is $6.03P+4$. Charging an edge at its later vertex gives the
+same respective upper bounds on every induced density. Exterior vertices have at most $6.03P$ sparse neighbours.
+For the union peel below $13.081P$ counting the fixed bounded set $X$ and the remaining vertices. A stalled
+union of order $v$ sends at least $[13.081P-2(6.03P+4)]v>1.02Pv$ edges into $X$, and \eqref{eq:inc} bounds its
+order. Thus the bounded core and greedy order cost at most $xP$ with $x=\max(13.085,S_z+.001)$ in list and paint
+modes. For ordinary colouring perform the same operation on the first family at $7.051P$, since
+$7.051P-2(3.015P+2)>1.02P$. Colour the other family greedily on a disjoint palette with $3.017P$ colours.
+Together the price is $\max(7.052,S_C)+3.017<12.050$ at the main cutoff. These arguments still apply after
+adjoining the bounded boundary layers or centres of contracted stars, since edges between sparse vertices are
+unchanged.
 
-
-There are two further ownership choices. Without protecting priorities, the same integral assignment
-loses at most $bP$, $b=(q-1)/2$, from each carrier, and Section~\ref{sec:transfer} transfers the
-prescription by greedy erasure. With protected searches a newly appended probe avoids every surviving
-earlier priority. A replacement discards the younger slots and the superseded carrier's priorities.
-Thus no vertex is a priority of two final carriers. Give every contested priority to its priority owner
-and any other contested vertex to an arbitrary carrier containing it. Each erased $U_i$ misses its
-own priority set and has size at most $(q-1)(P-1)\le2bP$. The head-reserve transfer now applies
-simultaneously to all pieces for this assignment.
+\paragraph{Owning the overlap.}
+For a subfamily $I$ let $D(I)=\sum_v(m_I(v)-1)_+$, where $m_I(v)$ counts its containing carriers. At the first
+index in $I$, every later carrier avoided the earlier histories and this slot's pending history at its birth.
+The failed advance towards the first carrier from any chosen later carrier gives a separator of size at most
+$P-1$ in that ambient graph. The surviving first carrier lies on the specified shore. Every later carrier lies
+on one shore together with the separator, by $2P$-connectivity, and meets no deleted history. Partition the
+subfamily along the cut, with the two chosen indices on opposite sides. Across it common vertices lie in the
+separator, even if the first carrier lost vertices in forming the ambient graph. Hence induction on $|I|$ gives
+\[
+ D(I)\le(|I|-1)(P-1),\qquad b_0=\ceil{(q-1)(P-1)/q}<P .
+\]
+If the first carrier has no surviving vertex outside the separator the same split puts it alone. Demand
+$\max(0,|C_i|-b_0)$ distinct vertices for carrier $i$ from unit supplies at the vertices. For positive demands
+the difference between the sum of orders of any subfamily and its union is precisely $D(I)\le |I|b_0$. These are
+Hall's inequalities. An integral assignment leaves each carrier at most $b_0$ vertices to erase. Use
+Lemma~\ref{lem:unit} and its list and paint counterparts before selecting the final connected piece. The
+$2P$-template remains admissible for any larger connectivity parameter: $2k^2-k|S|$ increases there.
 
 \section{Assembling and rooting the clique model}\label{sec:assembly}
 Routing all labels once would give connected sets, but it need not preserve the adjacencies built in an
@@ -1514,13 +1578,15 @@ reattached. This makes the number of required terminals depend on the incidence 
 the shapes of the branches.
 
 \subsection{Replacement inside one piece}
-Consider a $tn$-connected host and disjoint induced pieces of order greater than $tn$. To each piece
-assign a set $A_i$ of labels in $[n]$, covering all label pairs. Each label has $t$ marks, one
-occurrence in each piece to which it is assigned and one prescribed root in the rooted version. Choose
-distinct occurrence vertices avoiding all roots, possible since each piece has more than $tn$ vertices.
-Put $j=(t-1)n+1$. Given a $j$-linked junction as in Corollary~\ref{cor:junction}, Menger transports the
-at most $tn$ marks to it and Lemma~\ref{lem:knit} knits their equal labels. Reattaching the access paths
-gives disjoint connected sets bearing all initial marks.
+Consider an $m$-connected host with disjoint induced pieces of order greater than $m$. Write $t=m/n$. To each piece
+assign a set $A_i$ of labels in $[n]$, covering all label pairs. Label $i$ has $r_i\ge2$ marks, one in each of
+its pieces and one more for its root in a rooted call. Thus $m=\sum_i r_i$. Choose all occurrences on distinct
+vertices avoiding the roots. The junction needs to knit at most $m$ terminals with part sizes bounded by $\max_i
+r_i$. The direct density is $4.0701m$. Alternatively a group of current size $s\ge2$ uses $s-1\le r_i-1$ pairs,
+and a singleton uses half a pair before rounding. Thus $m-n+1$ pairs suffice even in a later call with missing
+ports. Use the cheaper density, after the localisation of Theorem~\ref{thm:local}. Menger's theorem sends all
+initial marks disjointly to the junction. Joining their ends gives disjoint connected sets bearing all the
+marks.
 
 For a piece with $a=|A_i|$, it is sufficient to have the following property. For any disjoint terminal
 groups with total size at most $tn-a$, each of size at most $t$, and $a$ designated groups of size at
@@ -1530,9 +1596,9 @@ meeting the piece retain every entire outside component containing a surviving m
 touches the piece, since the old set is connected. Choose an adjacent port of that label in the piece
 and add the ports and surviving inside marks to its local group, coalescing repeated ports. Count marks
 with multiplicity if they occupy the same vertex. An occurrence is exchanged for a permanent mark at
-each completed replacement, so a designated label has $t-1$ surviving marks and any other label has $t$.
+each completed replacement, so a designated label has $r_i-1$ surviving marks and any other label has $r_i$.
 Each port is charged to a surviving outside mark. Even if a designated group needs an arbitrarily chosen
-old vertex in the piece to be nonempty, its size is at most $t-1$. Summing the per-label bounds gives
+old vertex in the piece to be nonempty, its size is at most $r_i-1$. Summing the per-label bounds gives
 $tn-a$. Different labels remain disjoint. Omit non-designated labels avoiding the piece. Realise the
 groups, reattach the selected components and put a permanent mark in each new designated branch. Every
 previous local branch is connected and wholly contained in an earlier disjoint piece. Its permanent mark
@@ -1545,21 +1611,18 @@ clique to the third use the middle clique, however large the latter may be. Dist
 components of one label can demand distinct ports when their attachment sets in a central clique
 are disjoint. This explains the use of $tn-a$ terminals even when few labels need new adjacencies.
 
-Here is how the required realisation is obtained. In a $tn$-connected piece find a bounded $j$-linked
-junction $J$ \emph{before} deleting the terminals $Z$, where $z_0=|Z|\le tn-a$. Pin $Z\cap J$ by trivial
+Here is how the required realisation is obtained. In a $tn$-connected piece find a bounded junction $J$ at the
+cheaper of the two densities \emph{before} deleting the terminals $Z$, where $z_0=|Z|\le tn-a$. Pin $Z\cap J$ by
+trivial
 paths. In the piece minus these pins, find a minimum system from the other terminals to $J\setminus Z$,
 truncating at first entry. The piece minus the pins has the necessary connectivity and the target has
 enough vertices. Temporarily delete the junction, terminals and paths.
 
-For comparison, a union of $z_0$ disjoint induced paths can be ordinarily coloured with at most
-$2\min(z_0,\floor{(z_0+3h)/4})$ colours by contracting each path, applying BKT to the quotient and giving
-each quotient colour two parities. The deletion here also includes the linked junction, whose
-order can exceed $10j$. Its cost depends on the choice of that junction. In a bounded dense restriction
-choose a vertex-minimal induced $B$ of density at least $\mu=5.15j$, and apply
-Lemma~\ref{lem:linked} inside it. All proper induced subsets have density below $\mu$.
-Averaging over the one-vertex deletions gives
-$\dens(B)<\mu(|B|-1)/(|B|-2)\le\mu+1$, using $|B|\ge2\mu+1$.
-Thus the induced $j$-linked junction $J$ has degeneracy at most $2\mu+2$.
+In the localised graph choose a vertex-minimal induced $B$ of density at least the required $\mu$.
+Apply Lemma~\ref{lem:linked} or Theorem~\ref{thm:knit} to $B$.
+Every proper induced subset has density below $\mu$. Averaging the one-vertex deletions gives
+$\dens(B)<\mu(|B|-1)/(|B|-2)\le\mu+1$, since $|B|\ge2\mu+1$. Consequently the induced junction has degeneracy at
+most $2\mu+2$.
 
 Write $F$ for the union of the junction and its minimum access linkage. Order first the last
 pre-junction vertex on each nontrivial path (at most $z_0$ vertices), then $J$ in a degeneracy
@@ -1568,10 +1631,11 @@ density bound $(3z_0-1)/2$ from Section~\ref{sec:separate}. A vertex before the 
 vertex can have neighbours in $J$ only among the at most $z_0$ pins and used targets, since any other
 target shortens the system. The final groups therefore have at most $6z_0$ earlier neighbours,
 counting the last vertices, used targets and starts as well as the internal degeneracy. Vertices
-of $J$ have at most $2\mu+2+z_0$ predecessors adjacent to them. As $t\ge3$ and $z_0\le tn-a$,
-$6z_0\le[10.3(t-1)+t]n$. In active calls the resulting degeneracy bound on $F$ is
+of $J$ have at most $2\mu+2+z_0$ predecessors adjacent to them. For the selected covers $t\ge3$. Put
+$\mu(t)=\min\{5.1441(t-1),4.0701t\}$ in units of $n$. The additional constants from integer ports and rounded
+loads are absorbed in $.03n$. As $6t\le2\mu(t)+t$, the degeneracy of $F$ is at most
 \begin{equation}\label{eq:piececap}
- [10.3(t-1)+t+.03]n .
+ [2\mu(t)+t+.03]n .
 \end{equation}
 
 A bounded core is still needed before applying \eqref{eq:cap} to arbitrarily long access paths.
@@ -1584,17 +1648,26 @@ minimum relative degree at least $5.28P$ into themselves together with $X$. Then
  e(Q,X)\ge(5.28P-4.02P-4)|Q|\ge1.25P|Q|.
 \]
 By \eqref{eq:inc}, $V_0=X\cup Q$ has bounded order, and $Y'=Y\setminus Q$ peels below $5.28P$
-counting $V_0$ as well. In fact both the history in \eqref{eq:snapshot} and a single junction
-with its $\le12P$ paths fit the common envelope
+counting $V_0$ as well. The very large junction multiplier makes it important to use the actual incidence
+surplus of a piece. After adding the two boundary layers, the relative core of a piece uses $f_{.24}$ since
+$5.28P-4.02P-4>1.24P$. On the history the smaller surplus gives $f_{.02}$. If $c_J,c_D$ denote the junction and
+district multipliers in Theorem~\ref{thm:local}, put
+\[
+ H(u)=91[10^8u\,c_Du^3+8\cdot10^8u+7+(3\cdot10^8u+1)3\cdot10^{16}u].
+\]
+The two boundary layers together with $A$ have order less than $10^{28}u^2P$ by \eqref{eq:inc} and $k\le12P$.
+Both order tests, after division by $P$, are
 \begin{equation}\label{eq:fit}
- (1+f_{.02})\bigl(|X|+5\cdot10^{11}u(24P)+200(12P)^2/P\bigr)
- <2\cdot10^{112}Pu^5<P^{7/5}.
+\begin{aligned}
+ (1+f_{.24})[c_Ju^3+12(3\cdot10^{16}u+4)+10^{28}u^2]&< e^{2u/5},\\
+ (11\cdot10^{10}u)[H(u)+10^{28}u^2]&< e^{2u/5}.
+\end{aligned}
 \end{equation}
-For a piece use $|X|\le10^{100}Pu^3+12P(3\cdot10^{16}u+4)$, and for a history use the bound
-before enlargement in \eqref{eq:snapshot}. The ratios $e^{.4u}/u^a$ increase from $u=735$ for
-$a\le5$. The allowance also covers the boundary stars when they are retained as centres:
-for histories their number is at most $2k$, and for one junction the same bound is already
-covered by the terms for boundary enlargement.
+They hold for each pair of multipliers at its left endpoint, and $e^{2u/5}/u^j$ increases for $j\le5$. Including
+contracted star centres in the bounded set is covered by the same allowance. For the auxiliary district, intake
+$16.06P+2$ gives retained density above $6.49P$ at retention $.809$. The remainder of Lemma~\ref{lem:district}
+uses only this density and the order test for the sample. Its union bound is still valid since $c_D<10^{91}$ and
+$10^{101}u^5<e^u$ at $606$.
 
 Apply \eqref{eq:cap} or Theorem~\ref{thm:ranges} to $V_0\subseteq F$. In ordinary colouring,
 a common palette serves $V_0$ and $Y'$ in reverse peeling order. In lists or painting the exceptional
@@ -1611,286 +1684,308 @@ Inside the remainder extract a connected host $C$ for a child call with $a$ labe
 To add its $a$ free starts, apply Lemma~\ref{lem:augment} to the \emph{whole piece minus the pins}. The
 old starts are $Z\setminus J$, the target is $J\setminus Z$ and the saved paths miss $C$. The
 connectivity is at least $z_0-|Z\cap J|+a$. Assign the new starts arbitrarily to the designated groups.
-After adding the pins we have at most $tn$ junction terminals in groups of size at most $t$. Knit them
+After adding the pins we have at most $tn$ junction terminals within their individual group caps $r_i$. Knit them
 inside the junction. An arbitrary rooted $K_a$ model in $C$ at the new tips extends along the augmented
 paths (which meet $C$ only at their starts). Its branches supply exactly the designated adjacencies.
 
-\subsection{The plane and the resource inequalities}
-For example, the Fano plane gives seven pieces for seven labels by putting one label on each line. Each
-piece sees three labels, each label occurs in three pieces, and every pair occurs together exactly once.
-For more labels several may be put on the same line. In a projective plane of order $d$ take pieces at
-points and assign the $n$ labels as evenly as possible to its $q=d^2+d+1$ lines. Two labels on different
-lines share the intersection point, and those on the same line share every point of that line. Write
-$\lambda_d=(d+1)/q$ and $b_d=(q-1)/2$. Rounding line counts to floors and ceilings gives point loads
-$a_i$ with $|a_i-\lambda_dn|<d+1$. For $d=1$ use the three edges of a triangle. Now $t=d+1$ in an
-unrooted call and $t=d+2$ in a rooted call. The history slots use the \emph{excluded} order $P$, even in
-a rooted call, because the slots either contradict exclusion or separate the pieces. Running the slots
-from the prescribed roots would require routing those roots repeatedly past older districts. The roots
-instead enter at the initial knitting and survive the replacements.
+\subsection{Unequal loads and the rooted induction}
 
-We state all following costs in units of the parent label count $n$. On an outer call set $p=1$, $P=n$.
-On a rooted call set $p=2$, allowing $n\le P\le2n$. Upper bounds computed at $pn$ are valid at the
-actual excluded order. For the tangents in \eqref{eq:private}, for example, the coefficient of $P$ is
-$2\log(v/2)\ge0$ at tangency $vP$. The four tangent logarithms are rounded up to a multiple of $.001$. The cumulative schedules and \eqref{eq:cap} use an upper logarithm grid of $10^{-10}$. Write $Q_z(y,p)$ for the
-resulting normalised cost, with no additive allowance.
+Assign parent labels to lines of a projective plane of order $d$, with a piece at each point. Each pair of lines
+meets. A uniform assignment gives $q=d^2+d+1$ pieces of relative load $\lambda=(d+1)/q$, and each label occurs
+$d+1$ times. Over a prime-power field the points and lines are the one- and two-dimensional subspaces of its
+three-dimensional vector space. At order one use a triangle. Rounding the line counts changes each point load by
+$O(d+1)$.
 
-Let $E(k,p;N)$ be the least available loss when input parameter is at least $Nn$ and connectivity $kn$
-is required. The following rules have common intake allowance $0.015$ and use strict intake
-inequalities.
-\begin{itemize}
-\item In ordinary colouring allow $2k$ at $N>49k/16+0.015$. For each $(A,c)$ in
-Theorem~\ref{thm:extract} allow $k/2+3p/4+ck+0.001$ at $N>Ak+0.015$.
-\item For lists and painting allow $5k/2$ at $N>4k+0.015$. At $N>(\sigma+2)k+0.015$, for
-$\sigma\in\{4,6,8,10,12,16,20,24,32,48,64,96,128\}$, also allow
+A single heavy point can be split. Fix $O$, spread a fraction $x$ of labels equally over the $d+1$ lines through
+$O$ and the rest over the other $d^2$ lines. At $O$ split the labels into three classes and use a separate piece
+for each pair of classes. All old meetings persist. The new and old point loads, number of pieces and mean
+number of occurrences are
+\[
+ \lambda_1=2x/3,\quad \lambda_2=x/(d+1)+(1-x)/d,\quad
+ q=d^2+d+3,\quad t_0=d+1+x .
+\]
+For $(d,x)=(3,7/20)$ they are $7/30$, $73/240$, $15$ and $87/20$; the rooted call adds one occurrence per label.
+The two loads enter the child comparison separately. In all chosen designs rounding lines and thirds changes the
+total mark count and each piece count by less than $10^3$ vertices.
+
+\paragraph{Accounting in units of $n$.}
+Let $p\in[1,2]$ bound $P/n$, set $k=t_0$ outside and $k=t_0+1$ in a rooted call, and write $T$ for the input
+divided by $n$. Pad the integer connectivity to accommodate all rounded marks. Each feasibility comparison below
+has slack $.015n$, enough for these integer changes. In particular all uses have actual connectivity at most
+$12P$. Write $E_z(k,p,T)$ for the least eligible bare extraction price on the selected template leaf.
+
+For ordinary colouring a column $(A,c)$ of Theorem~\ref{thm:extract} applies at $T>Ak+.015$ and costs
+$k/2+3p/4+ck+.001$. For lists and painting Proposition~\ref{prop:prefix} gives $2.5k$ at $T>4k+.015$. At
+$T>(\sigma+2)k+.015$ it also gives
 \[
  2k+\frac1{128}\sum_{i=1}^{128}
- \min\{y_i,\sigma Q_z(y_i,p)/(\sigma-1)\}+0.001,\qquad y_i=ik/128.
+ \min\{y_i,\sigma Q_z(y_i,p)/(\sigma-1)\}+.001,\qquad y_i=ik/128.
 \]
-These right rectangles majorise the integral in Proposition~\ref{prop:prefix} since the integrand is
-nondecreasing.
-\end{itemize}
-A row requiring an unavailable price is infeasible. The uses have $kn\le12P$ (or extract at the actual
-$2P$ with the displayed upper price), and $n> e^{735}$ in an active outer or rooted row. The logarithmic
-and constant roundings in ordinary extraction fit in $0.001n$, since $20000(2+\log_2(24n+2))+4<0.001n$.
-Likewise $3(2n)^{0.9}+9<0.001n$. For the probe at $2P$ we may use the indicated upper test at $2pn$,
-because the normalised formulae are nondecreasing in $k,p$, both the actual $P$ and the required $2P$
-scale together, and the cheaper intake also suffices. In particular this probe respects the $12P$
-restriction.
+These are right rectangle sums of a nondecreasing function; the arguments of $Q_z$ here are normalised. Use
+$\sigma=4,6,8,10,12,16,20,24,32,48,64,96,128$, or the largest quarter-integer up to $(T-.015)/k-2$ when it is at
+least four. Equality in the intake with this last choice still leaves the allowance for the integer threshold.
+At an empty footprint also allow \eqref{eq:fused} with $x=S_z+.001$. The logarithmic cost of ordinary repair,
+the $O(P^{.9})$ deviations and fixed ceilings are below $.001n$ at either cutoff. At fixed absolute degeneracy
+the handoff prices in \eqref{eq:cap}, multiplied by $P$, increase with $P$; all other substitutions of $pn$ for
+$P$ enlarge the corresponding absolute prices. At a probe use the upper price for connectivity $2pn$, with the
+physical extraction performed at $2P$.
 
-For a given extraction loss $e$, a history of price $xp$ costs at most $e+xp$.
-For lists and painting also allow the bound from \eqref{eq:fused},
-\begin{equation}\label{eq:jointcost}
- J(k,p,T;e,x)=\min\left(e+xp,\ 1.032p+
-                       \frac{(x+.002)pT}{T-3k-.015}\right),
-\end{equation}
-where the second entry requires $T>6k+.015$ and $T-3k-.015>(x+.001)p$.
-The $.015$ covers the one-token shift to a failing template. The bare estimate and the deletion
-estimate concern the same selected leaf, for any subsequent footprint. Prices use $P=pn$ or
-an upper rank $pn$. The absolute degeneracy bound in \eqref{eq:piececap} is fixed when making
-this substitution.
-
-\paragraph{The ordinary quotient prices.}
-The three instances of \eqref{eq:delta} have different reasons for being cheap. For a history,
-put the contracted centres among the bounded exceptions and remove the original priorities from
-the sparse set. Edges between remaining sparse vertices are unchanged. Apply \eqref{eq:inc} in
-the quotient minor, using \eqref{eq:fit}, then peel below $16.08P$. Thus $L=16.09p$.
-For an erased overlap of size at most $bp n$, the quotient has order at most $(bp+h)n$ when
-$s\le h$. BKT gives $L=\min(bp+h,(bp+h+3p)/4)+.001p$.
-At a piece put the centres first in the degeneracy order \eqref{eq:piececap} and include them in
-the bounded exceptional set. Perform the $5.28P$ peeling in the quotient, where the remaining path
-vertices retain their hereditary density. There is no exterior suffix to serve here. At the upper
-boundary endpoint $h$ this gives
+For the junction put $\mu(k)=\min(5.1441(k-1),4.0701k)$ and $I=2\mu(k)/\gamma+.015$, where $\gamma$ is the
+applicable junction retention. A bare host of price above $I$ supplies a dense graph by critical minimum degree,
+followed by localisation. A failing leaf at input $T$ can also supply one when
 \[
- L=p\left[\max\left(5.28,\min\left\{K_{\rm off}
- \left(\frac{10.3(t-1)+t+.03+h}{p}\right),9.951\right\}\right)+.002\right].
+ T>I+.04,\qquad T>3k+p\,\operatorname{cap}_{z'}((I+.01)/p)+.015 ,
 \]
-
-\paragraph{The initial host and the probe.}
-Let $N$ denote a lower intake per $n$ and $x=\max(16.09,S_z+.001)$, with
-$(S_\chi,S_\ell,S_{\rm P})=(9.95,9.96,23.55)$. Let $N-e_0$ be the available bare host parameter
-and $M=N-h_0$ the available parameter after a history deletion. For a list or paint call put
-$e_0=E(t,p;N)$, $h_0=J(t,p,N;e_0,x)$. Both estimates apply to the template selected at the
-incoming input. In an ordinary outer call take a minor-minimal graph of the required chromatic
-number. Deleting vertices shows it attains the required integer input exactly. The complete case
-supplies the minor at once. Otherwise Corollary~\ref{cor:critical} gives $tn$-connectivity if
-$10N/113>t+.015$ (the preliminary estimate already gives $s\ge10^9$). Here $e_0=0$ and $h_0=16.09$.
-In a rooted ordinary call select the failing template leaf first. Write $E_{\rm tem}$ for the
-ordinary extraction price using only the six template columns, excluding the separate Nguyen
-extraction. Take $e_0=E_{\rm tem}(t,p;N)$ and
-$h_0=\min(e_0+16.09p,\Delta(t,p,N;\mathrm{history}))$ when both terms exist.
-
-At a probe put $e_1=E(2p,p;M)$ and require $M-e_1>14.1p+.015$. This pays for the $P$ tips
-and the district on each round. With $b=(q-1)/2$, ordinary flow ownership gives the option
-$V_1=M-e_1-(Q_z(b,1)+.001)p$ for all modes. In ordinary colouring also allow
-$V=M-\Delta(2p,p,M;\mathrm{overlap})$ if its own template price satisfies the bare district
-test. In list and paint modes with $t\ge2p$, the unprotected and protected options of
-Section~\ref{sec:transfer} give, respectively,
+with $z'=L$ for ordinary colouring and $z'=z$ otherwise. Indeed if all subgraphs have density below $\mu_0$ with
+$2\mu_0/n\le I+.01$, peel a free vertex whenever its degree among the remaining free vertices is below the
+integer input minus its bans and prescribed neighbours. If $C$ remains, summing its degree bounds gives
 \[
- \begin{aligned}
- V_2&=M-bp-.005 &&(M>bp+6p+.015),\\
- V_3&=M-(q_0+.003)pM/(M-6p-.015)-.003p .
- \end{aligned}
+ (N_{\rm int}-2\mu_0)|C|\le \mu_0|S|+2(kn+O(1))^2 .
 \]
-For $V_3$ require $M>12p+.015$ and $M-6p-.015>(q_0+.002)p$. Here $q_0=Q_z(2b,1)$ with the
-additional choice $Q^+_\ell(2b)$ in lists. Choose the best whole construction simultaneously for
-all pieces. For $V_1$ the bare parameter gives a new empty prescription at its integer input minus
-one. For $V_2,V_3$ the incoming failure survives, and a $2P$-template is admissible at $tn$.
-The separator argument applies to this prescription. In either case let $V$ denote the resulting
-input before selecting a $tn$-connected leaf.
+Here $e(C)<\mu_0|C|$ and $e(C)+e(C,S)\le\mu_0(|C|+|S|)$. The positive input gap gives $|C|=O(n)<P^{7/5}$
+(already $10^6n<P^{7/5}$). Its degeneracy is at most $2\mu_0$. Losing at most $3kn+O(1)$ offers to priorities
+and bans, it is serviceable by the cap test, and the reverse peeling order extends service. This contradicts
+template failure.
 
-\paragraph{The junction and the child.}
-Let $I=\mathcal J(t-1)+.015$ and $e_2=E(t,p;V)$. The bare junction test at $(T,e)$ is $T-e>I$.
-For a template leaf the alternative density test is
-\[
- T>I+.04,\qquad T>3t+pK_z((I+.01)/p)+.015 .
-\]
-Indeed $2\mu/n=\mathcal J(t-1+1/n)$ and $T-2\mu/n>.03$ here. For ordinary templates use
-$K_{\rm off}$ for the residual list assignment. Check the host and the piece on their own leaves.
-A bare ordinary host passes its bare test. On any leaf passing a junction test let
-\[
- D_{\rm path}=p\left[\max\left(5.28,\min\left\{
- K_z((10.3(t-1)+t+.03)/p),S_z+.001\right\}\right)+.002\right].
-\]
-In the list and paint cases the total loss $D_*$ at the piece is the smaller of
-$J(t,p,V;e_2,x)$ and $e_2+D_{\rm path}$. For ordinary colouring allow $e_2+D_{\rm path}$ on a
-bare witness passing the bare test. On a template leaf passing its own bare or density test, also
-allow $E_{\rm tem}(t,p;V)+D_{\rm path}$ and $\Delta(t,p,V;\mathrm{piece})$. Only eligible,
-complete choices enter these minima.
+For the ordinary outer host take a contraction-critical minor. It suffices that $10T/113>k+.015$, by
+Corollary~\ref{cor:critical}; the preliminary bound puts the cut above $10^9$. A second sufficient test is
+$T-k>S_Cp+.015$ and $T>2(5.1441)k+1.02p+.015$. In fact at a minimum cut of order $s$ every component has
+chromatic number at least $r-s$, by colouring its complement with $r-1$ names. Some component has density below
+$5.1441s$, or two sides would knit the cut classes as in the corollary. If $r-1>2(5.1441)s+1.02P$, counting its
+degrees gives more than $1.02P|C|$ edges to the cut. Equation~\eqref{eq:inc} gives $|C|\le f_{.02}s<P^{7/5}$ for
+$s\le12P$, contrary to $r-s>S_CP$. A complete critical minor supplies the required clique immediately.
 
-The child must be selected before the access paths reveal its roots. An arbitrary input graph
-should therefore supply a particular induced connected host supporting \emph{every} choice of
-roots in that host. Re-extracting a connected child after reducing its parameter would spend the
-same boundary loss a second time. Selecting the template at the full incoming input puts the
-extraction in the child's own accounting. All three modes consequently have the same final test
-\begin{equation}\label{eq:g}
-                 V-D_*>R\lambda_d+.015 .
-\end{equation}
+\paragraph{From intake to child.}
+Write $x_C=\max(7.052,S_C)+3.017$ and $x_z=\max(13.085,S_z+.001)$ otherwise. Start at $N$. In a rooted ordinary
+host use bare extraction $e_0=E_C(k,p,N)$ and charge the lesser of $e_0+x_Cp$ and the star reserve
+\eqref{eq:delta} with quotient cost $x_Cp$. In an ordinary outer host use $e_0=0$ and charge $x_Cp$. For lists
+and painting use $e_0=E_z(k,p,N)$ and charge the lesser of $e_0+x_zp$ and the joint reserve \eqref{eq:fused} at
+$x_z$. The elementary one-rate option obtained by feeding every core vertex heads on its first $N-2.5k$ eligible
+observations charges $1.032p+(x_z+.002)pN/(N-2.5k-.015)$ under the same feasibility tests. It is dominated by
+the two-rate option on the selected rows. Test the host junction at $N-e_0$, or by the failing-leaf test above;
+a bare ordinary outer host requires the density test on its bare intake.
+
+Subtract the selected history charge to obtain $M$. Require $M-E_z(2p,p,M)>14.1p+.015$ ($17.06p+.015$ at the
+auxiliary cutoff). This pays for the district and its $P$ tips. At ownership let $b=(q-1)/q+.0001$ in the main
+computation and $b=(q-1)/q$ in the auxiliary computation. The exact loss satisfies $b_0\le(q-1)P/q+1$. When
+$k\ge2p$ and $M>bp+8p+.015$, the transferred input is $V=M-bp-.005$ by Lemma~\ref{lem:unit}. The $.005n$
+includes the extra integer in the Hall ceiling. Otherwise pay for the bare probe and erase its vertices with a
+private budget, giving $V=M-E_z(2p,p,M)-(b+.001)p$. For ordinary colouring the main transfer costs less than
+$1.852$ on the rooted row and $.929$ on the outer row.
+
+Select a new $kn$-connected failing leaf on each piece at $V$. Test its junction at $V-E_z(k,p,V)$ or by the
+failing-leaf test. The separate cost of its paths per $n$ is
+\[
+ L(0),\qquad
+ L(h)=p\left(\max\left\{5.28,\operatorname{cap}_z
+       \big((2\mu(k)+k+.03+h)/p\big)\right\}+.002\right).
+\]
+Adding the $h n$ possible centres first in the quotient order gives exactly this increment in the bounded-core
+degeneracy. In ordinary colouring charge the lesser of $E_C(k,p,V)+L(0)$ and the star reserve with this $L(h)$.
+In list and paint modes also allow the joint reserve with $x=\max(5.282,S_z+.001)$. Including $B$ and $E$ there
+calls for the general small-order bound on the enlarged core. Use the cheaper complete construction; the net
+input $G_*$ is $V$ minus its charge. Every selected leaf in these comparisons supplies its junction and its
+deletion estimate on that same leaf.
+
+\paragraph{Induction.}
+Let $A_0=\ceil{e^{u_0}}$ and let $R[s]$ be a price for a child at upper rank $s=P/n$ rounded up to the grid
+$1,9/8,\ldots,2$. Given intake $R[s]n+1000\min(n,A_0)$, choose the connected template host before its roots are
+known. If it has a $K_{2n}$ minor, \cite[(3.1)]{Kaw} roots a $K_n$ model at every choice of $n$ vertices.
+Otherwise its exclusion is at most $\min(P,2n)$; the top state requires no original exclusion. For $n\le A_0$,
+the finite paint bound at $2A_0$ is below $100n$ under exclusion of $K_{2n}$. The buffer pays for this and all
+priorities and bans ($3kn+O(1)$), contradicting a failing template. For smaller rooted sizes the bare
+connectivity extraction is still available from the input dominated by $1000n$, including the elementary
+list/paint prefix or Nguyen's ordinary template connectivity proof.
+
+For a child of load $\lambda$ round its label count up to $a^+\ge\max(\lambda n,a_{\rm actual})$, within $O(q)$
+of $\lambda n$. Use
+\[
+ s'=\min\{t\in\{1,9/8,\ldots,2\}:t\ge\min(2,s/\lambda)\},\qquad
+ G_*>\max_{\lambda}\lambda R[s']+.015 .
+\]
+We may weaken a smaller exclusion to $a^+$. At the child choose its universal host before augmenting, extend its
+actual roots by dummy vertices there, then discard dummy branches. This respects every parent port. All active
+counts satisfy $a^+<n$. Thus even the comparison of $R[2]$ with itself is justified by strong induction on the
+integer $n$. Higher intake decreases the fractions charged by the reserve formulae, so the $1000A_0$ passes to
+each child. The $.015n$ margin covers the integer load shifts: $(170+1000)10^3<.001e^{606}$.
 
 \begin{table}[htbp]\centering\small
-\caption{Inputs and available resources per parent label. $N=R$ on a rooted call and $N=B$ on an
-outer call. Availability is rounded down and demand is rounded up.}\label{tab:rows}
+\caption{Rooted inputs per label at upper endpoints of the excluded-order ratio.}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$s$&Ordinary&List&Paint\\\midrule
+$1$&51.292&55.377&76.645\\
+$9/8$&53.507&57.992&82.842\\
+$5/4$&55.840&59.930&88.371\\
+$11/8$&58.147&61.871&91.530\\
+$3/2$&60.427&63.815&96.452\\
+$13/8$&62.679&65.762&101.570\\
+$7/4$&64.776&68.205&106.120\\
+$15/8$&66.392&71.482&110.646\\
+$2$&68.007&74.527&115.151\\
+\bottomrule\end{tabular}\end{table}
+The ordinary rows use the pointed $(2,3/5)$ design through $13/8$ and plane three thereafter. Lists use
+$(2,3/5)$ at $1$, plane three at the next seven states, and $(3,7/20)$ at $2$. Painting uses plane four at the
+first two states and plane five thereafter.
+
+\begin{table}[htbp]\centering\small
+\caption{Sufficient inputs and directed resource bounds. $H$ is the total history debit; the final column includes the $.015$ allowance.}
 \begin{tabular}{@{}llrrrrrr@{}}\toprule
-Mode, $d$&Call&$N$&$N-e_0$&$M$&$V$&$V-D_*$&Demand\\\midrule
-Ordinary, 3&Rooted&81.324&77.323&48.01835&41.40072&25.14846877&25.03776924\\
-            &Outer &53.694&53.694&37.60400&34.31798&25.03853737&25.03776924\\
-List, 4&Rooted&107.963&93.80148&67.26911&54.77191&25.72048506&25.72047620\\
-       &Outer &72.779&61.28738&51.47209&45.66020&25.72114623&25.72047620\\
-Paint, 5&Rooted&145.745&128.97948&88.63839&71.45614&28.22383309&28.22370968\\
-        &Outer &95.097&81.09232&65.00737&56.82340&28.22378322&28.22370968\\\bottomrule
-\end{tabular}
-\end{table}
+Mode&Call&$N$&$H$ at most&$M$ at least&$V$ at least&$G_*$ at least&Demand at most\\\midrule
+Ordinary&rooted&68.007&25.38237&42.62463&40.77328&24.67248&20.94024\\
+Ordinary&outer&43.911&12.04961&31.86139&30.93322&21.54949&20.94024\\
+List&rooted&74.527&28.96219&45.56481&43.69294&22.68366&22.68363\\
+List&outer&48.618&14.39467&34.22333&33.29516&22.94657&22.94639\\
+Paint&rooted&115.151&48.30461&66.84639&64.90571&22.30288&22.30230\\
+Paint&outer&73.952&24.06198&49.89002&48.91718&24.68661&22.30230\\
+\bottomrule\end{tabular}\end{table}
 
-\paragraph{Rooted induction.}
-Put $A_0=\ceil{e^{735}}$ and $t_r=d_r+2$. We claim that any graph at input
-$Rn+1000\min(n,A_0)$ contains an induced $t_rn$-connected host in which every $n$ distinct
-vertices can be roots of a $K_n$ model. First select the connected template leaf at the incoming
-integer input minus one. This selection uses no rank hypothesis. If it contains a $K_{2n}$ minor,
-Kawarabayashi's rooted theorem finishes. Otherwise this \emph{selected host} excludes $K_{2n}$.
-We may take $P=2n$ throughout the rooted row, or retain a smaller inherited order in $[n,2n]$.
+The tables give sufficient inputs; for each row the comparison is made against every child load. On the
+auxiliary ordinary row take $d=3$ at $R=68.400$, $B=44.206$ and use the top rooted state at all child sizes.
+Both net inputs exceed $68.400(4/13)+.015$. The bare probes clear the larger district intake. The smaller Hall
+allowance in this calculation is justified by the exact ceiling above.
 
-For $n\le A_0$ the finite bridge bounds the paint number under this exclusion by less than $100n$,
-since $2A_0<e^{755}$. Honouring at most $2t_rn$ priorities and at most $t_rn$ bans at a free
-vertex leaves more than $100n$ eligible offers. In ordinary colouring the free vertices have lists
-of this size. This serves the supposed failure in any mode. For $n>A_0$ run the rooted row of
-Table~\ref{tab:rows} with the incoming template still on that host. All absolute losses remain
-valid at larger input, since enlarging the palette improves the repair denominators and the ratios
-in the head bounds decrease with input. The additive $1000A_0$ thus passes to each raw child.
-By \eqref{eq:g}, $|a_i-\lambda_dn|<d+1$ and $(R+20)(d+1)+1000<.015n$, each child has the required
-$Ra_i+1000\min(a_i,A_0)$ available. Since $0<a_i<n$, strong induction supplies its host before
-the augmentation chooses any new tips. The replacement in each piece now proves the claim for
-every chosen set of roots in the parent host.
-
-Finally set $H=h(G)+1$. For $H>e^{755}$ run the outer row at $P=n=H$. Input above $BH+1000A_0$
-would give a forbidden $K_H$. Hence
+Set $H=h(G)+1$. If $H>e^{755}$, use the outer row with $P=n=H$. Each main outer row passes again at its
+displayed input minus $.000004$. Its seed costs, per $h(G)$, at most
 \[
- \frac{z(G)}{h(G)}\le B+\frac{B+1000A_0}{H-1}
- <B+.000003 .
+ \frac{1000+1500e^{-735}}{e^{20}-e^{-735}}<.000003 .
 \]
-The increment is at most $[1000+(1000+B)e^{-735}]/[e^{20}-e^{-735}]$ and tends to zero as
-$H$ tends to infinity. For smaller orders the finite bounds of Theorem~\ref{thm:ranges} suffice.
-This proves Theorem~\ref{thm:main}.
+For $H\le e^{755}$ the finite paint bound $47.39h$ covers lists and painting. For ordinary colouring when
+$H>e^{620}$ the auxiliary row gives $44.206$ plus a reserve of at most
+\[
+ \frac{1000+1500e^{-606}}{e^{14}-e^{-606}}<.000832 .
+\]
+Its seed satisfies $2\ceil{e^{606}}<e^{620}$; for $H\le e^{620}$ use the strict finite paint bound $44.21h$.
+These comparisons prove Theorem~\ref{thm:main}.
 
-\paragraph{One design level.}
-One can use an unrooted induction throughout. Replace the child demand in \eqref{eq:g} by
-$(2B+c)\lambda_d+.015$, with $c=2$ for ordinary colouring and $c=5/2$ otherwise.
-Extract an $a_i$-connected child at cost $ca_i$ by Nguyen or the elementary prefix estimate.
-Apply the unrooted induction at order $2a_i<n$ there and root its $K_{2a_i}$ minor by
-Kawarabayashi. The same finite base and additive reserve apply. On the orders $2,3,4,5,7,8,9$
-the least sufficient thousandth-grid inputs are $61.770$, $83.612$, $108.223$ at $d=4,5,5$.
-Each winning test still holds at input $.000004$ below its grid value, so these numbers also
-give strict uniform coefficients after the conversion above.
+\section{Limits of the constructions}
 
-\paragraph{The order-three row at $50h$.}
-Ordinary input $50$ leaves $M=33.910$. Separate extraction and erasure yield $V=29.908$.
-The shared palette gives $30.6197<V<30.619733$, whereas the unpadded junction requires
-$3\mathcal J>31.0085$. The shortfall is already present before the child test.
-At $53.694$ the corresponding overlap costs less than $3.286018$ and the piece debits less than
-$9.279446$. The outer row then passes \eqref{eq:g}. This comparison concerns this construction
-and gives no lower bound on the optimal colouring coefficient.
+\paragraph{Rooting a clique minor.}
+Fix an integer $t\ge2$ and $1\le\alpha<3/2$. There are arbitrarily large even $n$ and $tn$-connected,
+$(t-1)n$-linked graphs with a $K_{\ceil{\alpha n}}$ minor and $n$ roots admitting no rooted $K_n$ minor. To see
+this, choose $0<\delta<\min(1/2,3/2-\alpha)$. Use $n$ roots in pairs, $100(t+1)n$ fillers and a universal clique
+of $\floor{(1-\delta)n}$ vertices. Among roots and fillers draw independent fair edges, force the edge in each
+root pair, and between each two root pairs force one of the four cross edges uniformly and independently. The
+root pairs together with the universal singletons give the stated minor. With probability tending to one every
+pair has more than $tn+3(t-1)n$ common filler neighbours, by the binomial tail and a union bound. These
+neighbours give connectivity and, greedily off the terminals, the linkage.
 
-\paragraph{Rank and critical connectivity.}
-The small-graph estimate also refines the critical-cut argument. Suppose a noncomplete
-$r$-contraction-critical graph excludes $K_P$, $\log P\ge735$, and $s=\kappa(G)$ belongs to
-$[10^9,12P]$. Then
-\begin{equation*}\tag{6}\label{eq:rankcritical}
-       r-s\le9.95P\qquad\text{or}\qquad r-1\le10.3s+1.02P .
-\end{equation*}
-Indeed every component $C$ behind a minimum cut $S$ has $\chi(C)\ge r-s$, as a colouring of
-$G-C$ with $r-1$ names leaves at least $r-s-1$ names absent on the cut. At least one component
-has density below $5.15s$, or two sides knit the classes of $S$ as in Corollary~\ref{cor:critical}.
-If both alternatives failed, minimum degree $r-1$ would give
-$e(C,S)\ge(r-1)|C|-2e(C)>1.02P|C|$. By \eqref{eq:inc},
-$|C|\le f_{.02}|S|<P^{7/5}$, contradicting Theorem~\ref{thm:ranges}. Thus \eqref{eq:rankcritical}
-can strengthen the connectivity estimate at a specified ratio $r/P$.
+In a rooted model at least $\delta n$ branches avoid the universal clique. If the order is at most $Cn$, at
+least half of these branches have size at most $K=\ceil{4C/\delta}$. Keep one from each represented root pair,
+obtaining at least $\delta n/4-O(1)$ short branches. Fix their candidate vertex assignment before revealing
+edges. Between two of these branches all background edges can fail and the forced edge can miss the chosen
+roots, with probability at least $(3/4)2^{-K^2}$. These failures use independent edge coordinates and distinct
+pairs of original root pairs. The model probability is at most $\exp(-c_{\delta,t}n^2)$, while the number of
+assignments is at most $(n+1)^{Cn}$. This proves the claim. The interval $[3/2,2)$ remains open for this rooting
+argument.
 
-\paragraph{The effect of the individual estimates.}
-Table~\ref{tab:comparison} records sufficient outer inputs when successive estimates become
-available. All rows use the same rounding allowances and the orders $2,3,4,5,7$. Before a raw
-rooted input is used, the induction starts on a supplied connected host. To obtain that host the
-parent pays an additional $t_r/2+1.501$ per child label in ordinary colouring (the $A=8$ column
-at local rank $2a_i$) and $5t_r/2$ in lists or painting. A selected host containing $K_{2a_i}$
-can be rooted immediately. The initial comparison uses the conservative history prices $16.422$
-offline and $30.792$ online and a district intake of $33p$ including the tips. Upon introducing
-cumulative thinning, the intermediate peeling price is $16.36$ until the $16.08P$ threshold is
-used. Each line changes the stated estimate and retains the others. The earlier, larger prices
-are sufficient by the preceding proofs.
+\paragraph{The price of a fixed nested service guarantee.}
+At ranks $r_i$, a nondecreasing sequence of requested service speeds $g_i$ requires label mass $\sum_i
+r_i(g_i-g_{i-1})$. A complete join of cliques of orders $r_i-r_{i+1}$ attains this requirement in one round,
+since the selected set has size at most one. Scaling gives the same statement for rational normalised ranks.
 
-\begin{table}[htbp]\centering\small
-\caption{Sufficient outer inputs $B$ on the thousandth grid, before conversion to $h(G)$.}
-\label{tab:comparison}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Estimate added&Ordinary&List&Paint\\\midrule
-Separate extraction and erasure&67.584&87.993&130.724\\
-Junction degeneracy and single-family peeling&63.514&83.247&114.315\\
-Fractional-sample districts&58.812&83.247&114.315\\
-Greedy template transfer&58.812&80.391&114.246\\
-Protected priorities&58.812&80.236&110.798\\
-Density on the failing leaf&58.812&77.442&108.077\\
-Raw rooted input for lists and painting&58.812&75.736&106.658\\
-List cleanup on the erased set&58.812&73.375&106.658\\
-Cumulative small-graph estimates&58.695&73.264&95.097\\
-History peeling at $16.08P$&58.185&72.779&95.097\\
-Ordinary stars at a piece&56.792&72.779&95.097\\
-Ordinary stars at an overlap&55.668&72.779&95.097\\
-Raw rooted input for ordinary colouring&54.808&72.779&95.097\\
-Density on the ordinary template leaf&53.694&72.779&95.097\\\bottomrule
-\end{tabular}
-\end{table}
+There is a lower envelope for the ranks that the balanced construction \eqref{eq:stage} can certify. Index its
+$q$ blocks by points. Each label group is an $h$-subset, any two groups meet, and balance gives a fractional
+matching of weight $q/h$ saturating each point. An extreme optimum has at most $q$ positive entries, so some
+edge of weight at least $1/h$ is counted $h$ times by its point constraints. Hence $q/h+(h-1)/h\le h$. Put
+$\beta=qx$. Dropping slack, the coefficient of $\sqrt{x}$ in the next rank divided by $P$ is at least
+\[
+ \frac{h}{\sqrt{q\beta}}\left(2\beta e^{2\beta}
+       +\max\left\{g_h\beta e^\beta,\,
+       \frac{2}{1-(1-1/q)\beta/2+\beta^2/6}\right\}\right) .
+\]
+This uses the exponential upper bounds on survival and the even Bonferroni upper bound on the ownership
+integral. For $\beta\le.09$ use $2/\sqrt\beta$, and for $\beta\ge.5$ use the cut and density terms. For
+$h=2,3,4$ the expression on each intervening interval is smallest at $q=h^2-h+1$: the product of the share
+denominator and $\sqrt q$ increases with $q$. For $h\ge5$ we have $g_h=2(4.0701)$ and $h/\sqrt q\ge1+1/(2q)$,
+since $h^2-q\ge h-1$. This pays the $\beta/(2q)$ correction to the share denominator. Taking left endpoints in
+the increasing numerators, right endpoints in the positive denominator terms and the eighth Taylor lower
+polynomial for the exponentials proves a coefficient of at least $6.20$ in 64 rational subintervals. A plane of
+order $512$ with $\beta=.2197$ gives an upper rank coefficient below $6.213720$, so $6.215$ is already above an
+attainable value.
 
-\paragraph{Numerical verification.}
-The program \texttt{verify\_bounds.py} checks the edge recurrence, every density window, the
-thinning budgets and the six unrounded child comparisons, including the eight intervals of each
-ordinary reserve. It tests the matching certificate on every labelled graph of orders two through
-five. All decisions use integer or rational arithmetic, with a Taylor remainder and outward
-squaring for exponentials, inversion for logarithms and directed integer square roots. The graph
-constructions, stopping arguments and inductions are proved above.
+With $t=-\log x$, consider $r(t)=\min(2,ce^{-t/2})$. Any staircase above this curve has at least its service
+mass against increasing $g$, by $2g(0)+\int r\,dg$. The mass times the duration $\int dt/g$ bounds the online
+cost. Let $y\in(0,2)$ solve $\log(c/y)=2/y-1$ and set $t_*=2\log(c/y)$. On $[0,t_*]$, the cumulative mass
+$2-r(t)$ is below $yt/2$ with equality at $t_*$ by tangency. Integration against nondecreasing $g$ therefore
+costs at least uniform density $y/2$ there. On the tail the density is $r/2$. Cauchy--Schwarz gives the minimum
+$(2+y)(2\log(c/y)+4)$, attained with constant speed on the head and speed proportional to $r^{-1/2}$ afterwards.
+Truncating on fixed finite intervals and then extending them justifies the vanishing cleanup limit. At the
+certified $c=6.20$ the minimum exceeds $22.54394849$; at the comparison value $6.215$ it lies between
+$22.55650991$ and $22.55650992$. This is a restriction on the balanced rank formula and its fixed marginal
+guarantees.
 
+\paragraph{Joins and two-shore cuts.}
+For a complete join $A+B$, let $a=\chf(A)$, $b=\chf(B)$ and $h=h(A+B)$, with $n_A\ge n_B>0$. Choose $n_B$
+vertices in $A$ of total optimal dual weight at most $a n_B/n_A$ and pair them with $B$. The mixed edges form
+mutually adjacent branches meeting every model in the rest of $A$. By \cite{RS}, $2h\ge2n_B+(1-n_B/n_A)a$. If
+$n_A\ge20a/11$ this gives slack $2h-a-b\ge9b/20$. Otherwise join separate models and use $3h(A)\ge4a-n_A$ from
+\cite{BKT} and $2h(B)\ge b$. The slack is at least $(5a-2n_A)/3\ge9a/20$. Thus always
+\[
+                    2h-a-b\ge(9/20)\min(a,b).
+\]
+
+Take two random shores of $32P$ vertices each, with independent fair internal edges, and join them by a fixed
+matching of size $4P$. With probability tending to one every same-shore pair has at least $4P$ common neighbours
+(failure at most $e^{-P/2}$ per pair). The graph then has connectivity exactly $4P$. In any proposed $K_P$ model
+at least $P/2$ branches have size at most $128$, for even $P$. More than $P^2/10$ pairs of short branches lack a
+fixed matching edge; each pair misses all random edges with probability at least $2^{-128^2}$, on disjoint edge
+coordinates. A union over $(P+1)^{64P}$ assignments gives an upper bound tending to zero. Both events already
+coexist at $P=2^{20000}$. Thus such minor-free leaves occur inside the order envelope. Deleting each vertex
+independently with probability $\beta$ leaves only $((1-\beta)^2+o(1))4P$ crossing edges with high probability.
+More generally one copy can hit either endpoint of each matching edge with respective probabilities $x,x$ and
+never hit both, giving exact survival $(1-2x)^q$ across independent copies. This explains the two-endpoint cut
+test.
+
+\paragraph{Numerical certificate.}
+The accompanying Python program evaluates every selected finite transition and the geometric tail, the finite
+density windows, and the rooted and outer resource inequalities with directed rational arithmetic. It brackets
+exponentials by Taylor bounds and outward squaring, logarithms by a range-reduced series, and square roots by
+integer square roots. It records the witnesses in \texttt{verification\_results.json}. The graph constructions,
+game strategies, probabilistic implications and inductions are analytic arguments in the paper.
+
+\clearpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the colouring and density-localisation problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the colouring and density-localisation problems,
+directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and
+Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
+{\small
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
 \bibitem{AST} N. Alon, P. Seymour and R. Thomas.
 \doi{10.1090/S0894-0347-1990-1065053-0}{A separator theorem for nonplanar graphs}.
 \emph{J. Amer. Math. Soc.} \textbf{3}(4) (1990), 801--808.
 \bibitem{BKT} T. B\"ohme, A. Kostochka and A. Thomason.
 \doi{10.1017/S0963548311000174}{Minors in graphs with high chromatic number}.
 \emph{Combin. Probab. Comput.} \textbf{20}(4) (2011), 513--518.
+\bibitem{BT} B. Bollob\'as and A. Thomason.
+\doi{10.1007/BF01261316}{Highly linked graphs}.
+\emph{Combinatorica} \textbf{16}(3) (1996), 313--320.
+\bibitem{CCGH} F.-H. Chang, H.-B. Chen, J.-Y. Guo and Y.-P. Huang.
+\doi{10.37236/3378}{On-line choice number of complete multipartite graphs: an algorithmic approach}.
+\emph{Electron. J. Combin.} \textbf{22}(1) (2015), P1.6.
 \bibitem{DP} M. Delcourt and L. Postle.
 \doi{10.1090/jams/1047}{Reducing linear Hadwiger's conjecture to coloring small graphs}.
 \emph{J. Amer. Math. Soc.} \textbf{38}(2) (2025), 481--507.
-\bibitem{GX} Y. Gu and R. Xu.
-\href{https://arxiv.org/abs/2610.01946}{A shorter proof of the linear list Hadwiger conjecture}.
-Preprint, arXiv:2610.01946 (2026).
 \bibitem{Hoeff} W. Hoeffding.
 \doi{10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}.
 \emph{J. Amer. Statist. Assoc.} \textbf{58}(301) (1963), 13--30.
 \bibitem{Kaw} K.-i. Kawarabayashi.
 \doi{10.1016/j.jctb.2006.04.004}{On the connectivity of minimum and minimal counterexamples to Hadwiger's Conjecture}.
 \emph{J. Combin. Theory Ser. B} \textbf{97}(1) (2007), 144--150.
+\bibitem{KS} K.-i. Kawarabayashi and Z.-X. Song.
+\doi{10.1002/jgt.20268}{Independence number and clique minors}.
+\emph{J. Graph Theory} \textbf{56}(3) (2007), 219--226.
+\bibitem{Kost} A. V. Kostochka.
+\doi{10.1007/BF02579141}{Lower bound of the Hadwiger number of graphs by their average degree}.
+\emph{Combinatorica} \textbf{4}(4) (1984), 307--316.
 \bibitem{KMZ} J. Kozik, P. Micek and X. Zhu.
 \doi{10.1016/j.ejc.2013.07.003}{Towards an on-line version of Ohba's conjecture}.
 \emph{European J. Combin.} \textbf{36} (2014), 110--121.
+\bibitem{Mader} W. Mader.
+\doi{10.1007/BF02993903}{Existence of $n$-connected subgraphs in graphs of sufficiently large edge density} (in German).
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{37}(1--2) (1972), 86--97.
 \bibitem{Ng} T. H. Nguyen.
 \doi{10.1137/22M150040X}{Highly connected subgraphs with large chromatic number}.
 \emph{SIAM J. Discrete Math.} \textbf{38}(1) (2024), 243--260.
@@ -1900,21 +1995,6 @@ Preprint, arXiv:2610.01946 (2026).
 \bibitem{NP} S. Norin and L. Postle.
 \doi{10.1016/j.jctb.2021.02.001}{Connectivity and choosability of graphs with no $K_t$ minor}.
 \emph{J. Combin. Theory Ser. B} \textbf{158} (2023), 283--300.
-\bibitem{NS} S. Norin and R. Steiner.
-\href{https://arxiv.org/abs/2610.05291}{A proof of the linear Hadwiger conjecture}.
-Preprint, arXiv:2610.05291 (2026).
-\bibitem{OAI} OpenAI.
-\href{https://github.com/openai/math/tree/main/preprints/A-linear-list-coloring-bound-in-terms-of-the-Hadwiger-number-September-23-2026}{A linear list-coloring bound in terms of the Hadwiger number}.
-Preprint, September 2026.
-\bibitem{PPW} Q. Peng and P. Wu.
-\doi{10.5281/zenodo.25019983}{Linear paintability and improper correspondence coloring for graphs with excluded clique minors}.
-Zenodo, December 2026.
-\bibitem{old} Q. Peng and P. Wu.
-\doi{10.5281/zenodo.25021927}{Density localisation and linear colouring bounds for graphs with excluded clique minors}.
-Zenodo, December 2026.
-\bibitem{PW} L. Postle and D. R. Wood.
-\href{https://arxiv.org/abs/2612.07294}{Every $K_{t+1}$-minor-free graph is $200t$-colourable}.
-Preprint, arXiv:2612.07294 (2026).
 \bibitem{RS} B. Reed and P. Seymour.
 \doi{10.1006/jctb.1998.1835}{Fractional colouring and Hadwiger's conjecture}.
 \emph{J. Combin. Theory Ser. B} \textbf{74}(2) (1998), 147--152.
@@ -1924,5 +2004,8 @@ Preprint, arXiv:2612.07294 (2026).
 \bibitem{TW} R. Thomas and P. Wollan.
 \doi{10.1016/j.ejc.2004.02.013}{An improved linear edge bound for graph linkages}.
 \emph{European J. Combin.} \textbf{26}(3--4) (2005), 309--324.
-\end{thebibliography}
+\bibitem{Thom} A. Thomason.
+\doi{10.1006/jctb.2000.2013}{The extremal function for complete minors}.
+\emph{J. Combin. Theory Ser. B} \textbf{81}(2) (2001), 318--338.
+\end{thebibliography}}
 \end{document}

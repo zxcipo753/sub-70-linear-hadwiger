@@ -1,8 +1,5 @@
 cff-version: "1.2.0"
-message: >-
-  Please cite the preprint using the preferred citation below. Its concept DOI
-  identifies all versions. To reproduce the numerical results, run
-  python3 -W error verify_bounds.py from the source directory.
+message: "Please cite this preprint. Its concept DOI identifies all versions."
 title: "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors"
 authors:
   - family-names: Peng
@@ -12,26 +9,22 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "2.0.0"
+version: "3.0.0"
 date-released: "2026-12-10"
 license: CC-BY-4.0
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25021926"
-    description: "Concept DOI for all versions of this preprint"
+    description: "Concept DOI for all versions"
 abstract: >-
-  The chromatic number, list chromatic number and paint number of a nonempty
-  graph of Hadwiger number h are strictly below 53.695h, 72.780h and 95.098h.
-  Under K_P-minor exclusion, order at most P^(7/5), and log P at least 735,
-  the respective bounds are 9.95P, 9.96P and 23.55P. The finite density
-  bridge gives paint number below 47.39h through h = exp(760).
+  For a nonempty finite simple graph of Hadwiger number h, the chromatic number, list chromatic number and paint number are strictly below 44.210h, 48.618h and 73.952h, respectively. The ordinary bound improves to 43.911h when h + 1 > exp(755). Under exclusion of a clique minor of order P, at most P^(7/5) vertices and log P at least 735, the respective bounds are 9.032603P, 9.032694P and 22.713533P. Joining bounded groups of terminals directly in a dense graph reduces the cost of assembling a clique minor. A separate induction and a finite density bound through h = exp(620) give the uniform ordinary coefficient.
 keywords:
   - graph minors
   - Hadwiger number
-  - chromatic number
   - list colouring
   - online list colouring
   - linked graphs
+  - density localisation
 preferred-citation:
   type: unpublished
   title: "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors"
@@ -46,7 +39,7 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-10"
-  version: "2.0.0"
+  version: "3.0.0"
   doi: "10.5281/zenodo.25021926"
 references:
   - type: unpublished
@@ -54,9 +47,22 @@ references:
     authors:
       - family-names: Peng
         given-names: Qian
+        orcid: "https://orcid.org/0009-0009-2486-2485"
       - family-names: Wu
         given-names: Peiwei
+        orcid: "https://orcid.org/0009-0008-3096-1669"
+    year: 2026
     version: "1.0.0"
     doi: "10.5281/zenodo.25021927"
+  - type: unpublished
+    title: "Cumulative thinning, density localisation, and linear colouring bounds for graphs with excluded clique minors"
+    authors:
+      - family-names: Peng
+        given-names: Qian
+        orcid: "https://orcid.org/0009-0009-2486-2485"
+      - family-names: Wu
+        given-names: Peiwei
+        orcid: "https://orcid.org/0009-0008-3096-1669"
     year: 2026
-    notes: "Prior release (v1.0.0)."
+    version: "2.0.0"
+    doi: "10.5281/zenodo.25024678"
